@@ -27,7 +27,7 @@ footer{border-top:1px solid #1e293b;padding:28px 0;color:#64748b;font-size:.85re
 <div class="wrap">
 <header><div class="logo">Kofre</div><a class="btn g" href="https://welbtista.github.io/financas/">Entrar</a></header>
 <section class="hero">
-<h1>Sua carteira, seus gastos e sua agenda <em>em um só lugar</em></h1>
+<h1>Seu dinheiro, <em>visível</em></h1>
 <p>Chega de planilha espalhada e aplicativo que só mostra a carteira. Veja patrimônio, proventos, contas do mês e compromissos num painel simples, em português, no celular e no computador.</p>
 <a class="btn" href="#preco">Quero começar</a>
 </section>
@@ -39,6 +39,16 @@ footer{border-top:1px solid #1e293b;padding:28px 0;color:#64748b;font-size:.85re
 <div class="card"><h3>🧮 Imposto de Renda</h3><p>Calculadora de DARF mensal com isenções e compensação de prejuízo, para você não pagar multa à toa.</p></div>
 <div class="card"><h3>🔒 Seus dados, suas regras</h3><p>Sincroniza entre aparelhos com dados criptografados no seu navegador e backup exportável a qualquer hora.</p></div>
 </section>
+<section class="grid" style="padding-top:8px">
+<div class="card"><h3>🧮 Simulador 50/30/20</h3><p>Quanto você ganha por mês?</p><input id="sal" type="number" placeholder="Ex.: 3000" style="width:100%;padding:12px;border-radius:10px;border:1px solid #334155;background:#0a0e1a;color:#fff;margin:10px 0"><p id="sim1" style="color:#94a3b8">Necessidades 50% · Desejos 30% · Investir 20%</p></div>
+<div class="card"><h3>📈 Juros compostos</h3><p>Guardando por mês, por quantos anos?</p><input id="aporte" type="number" placeholder="R$ por mês" style="width:48%;padding:12px;border-radius:10px;border:1px solid #334155;background:#0a0e1a;color:#fff;margin:10px 0"><input id="anos" type="number" placeholder="Anos" style="width:48%;padding:12px;border-radius:10px;border:1px solid #334155;background:#0a0e1a;color:#fff;margin:10px 0"><p id="sim2" style="color:#94a3b8">Simulação a 0,8% ao mês, só no seu aparelho.</p></div>
+</section>
+<script>
+const fmt=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+sal.oninput=()=>{const s=+sal.value||0;sim1.textContent=s?`Necessidades ${fmt(s*.5)} · Desejos ${fmt(s*.3)} · Investir ${fmt(s*.2)}`:'Necessidades 50% · Desejos 30% · Investir 20%'};
+const calc=()=>{const a=+aporte.value||0,n=(+anos.value||0)*12;if(!a||!n)return;const fv=a*((Math.pow(1.008,n)-1)/0.008);sim2.textContent=`Você juntaria ${fmt(fv)} (guardou ${fmt(a*n)} do bolso).`};
+aporte.oninput=calc;anos.oninput=calc;
+</script>
 <section class="price" id="preco">
 <h2>Preço simples, sem pegadinha</h2>
 <div class="box" style="margin-top:24px">
