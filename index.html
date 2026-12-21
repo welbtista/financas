@@ -1046,7 +1046,8 @@ html,body{overscroll-behavior-y:none}
 <div id="tape" style="margin-bottom:16px;border-radius:14px;overflow:hidden;border:1px solid var(--bd);background:var(--card);min-height:78px"></div>
 <div class="bar" id="macro"></div>
 
-<div class="sec" id="dash">
+<div class="sec" id="dash"><div id="onb" style="display:none;background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff;border-radius:16px;padding:18px 20px;margin-bottom:16px"><b>Bem-vindo ao Kofre 👋</b><p style="margin:6px 0">Comece em 1 minuto: 1) cadastre um ativo em Carteira ou importe a posição da corretora; 2) lance o salário e as contas em Gastos; 3) pronto, o painel se monta sozinho.</p></div>
+
 <div class="grid k4"><div class="card kpi"><small>Patrimônio total <button class="eye" title="Ocultar valores">👁</button></small><h2 id="k1">-</h2></div><div class="card kpi"><small>Total investido</small><h2 id="k2">-</h2></div><div class="card kpi"><small>Resultado</small><h2 id="k3">-</h2></div><div class="card kpi"><small>Rentabilidade</small><h2 id="k4">-</h2></div><div class="card kpi"><small>Proventos recebidos</small><h2 id="k5" class="up">-</h2></div></div>
 <div class="grid k2"><div class="card"><h3>Alocação</h3><div class="ch"><canvas id="c1"></canvas></div></div><div class="card"><h3>Evolução do patrimônio</h3><div class="ch"><canvas id="c2"></canvas></div></div></div>
 <div class="card" style="margin-top:16px"><h3>Rentabilidade vs CDI (mesmo período de cada ativo)</h3><div class="ch"><canvas id="c5"></canvas></div><p id="cdin" style="margin-top:10px;font-size:.9rem;color:var(--mut)"></p></div>
@@ -1959,7 +1960,7 @@ let dockTab,bnSync;
  $$('nav button').forEach(b=>b.addEventListener('click',()=>{document.body.classList.remove('dock');requestAnimationFrame(()=>{bnSync();pgUpd()});scrollTo({top:0})}));
  requestAnimationFrame(()=>{moveInd();bnSync();pgUpd()});
 })();
-function layTick(){const n=(U||'?'),a=$('#unm');if(a){a.textContent=n;$('#uav').textContent=n.charAt(0).toUpperCase()}$('#dcta').style.display=D.assets.length?'none':'block';pgUpd();bnSync();moveInd()}
+function layTick(){const n=(U||'?'),a=$('#unm');if(a){a.textContent=n;$('#uav').textContent=n.charAt(0).toUpperCase()}$('#dcta').style.display=D.assets.length?'none':'block';const _o=$('#onb');if(_o)_o.style.display=D.assets.length?'none':'block';pgUpd();bnSync();moveInd()}
 {const _d=draw;draw=function(){_d();try{layTick()}catch(e){}}}
 /* Entrada automática (mantido conectado): por último, depois de tudo definido */
 {const s0=LS.sess||SS.sess;if(s0&&users()[s0])start(s0)}
