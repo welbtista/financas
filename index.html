@@ -408,6 +408,7 @@ tbody tr:hover td:first-child::before{
 
 /* ---------- Dialogs ---------- */
 dialog{
+  margin:auto;
   border:1px solid var(--bd); border-radius:var(--r-lg); padding:26px;
   width:min(440px,94vw); background:var(--card2); color:var(--tx);
   box-shadow:0 30px 80px -20px rgba(0,0,0,.5);
@@ -1028,7 +1029,7 @@ html,body{overscroll-behavior-y:none}
 
 <div id="app">
 <header><div class="logo">💼<span class="lt"> Investimentos</span></div>
-<nav><button data-s="gas" class="on">💧 Gastos</button><button data-s="dash">Investimentos</button><button data-s="cart">Carteira</button><button data-s="cal">Calendário</button></nav>
+<nav><button data-s="gas" class="on">💧 Gastos</button><button data-s="dash">Investimentos</button><button data-s="cart">Carteira</button><button data-s="mer">Mercado</button><button data-s="brk">Corretoras</button><button data-s="irs">Imposto de Renda</button><button data-s="cal">Calendário</button></nav>
 <span id="st" style="color:var(--mut);font-size:.8rem"></span>
 <button class="btn g" id="rf">⟳</button><button class="btn g on" id="tgl" title="Mostrar/ocultar notícias e calendário econômico">📰</button><button class="btn g on" id="tgr" title="Mostrar/ocultar ranking e gráficos">🏆</button><button class="btn g" id="hvb" title="Ocultar valores">👁</button><button class="btn g" id="cld" title="Sincronização">☁</button><button class="btn g" id="bell" title="Avisos">🔔<span id="bn"></span></button><button class="btn g" id="th">🌙</button><button class="btn g" id="cfg">⚙</button><button class="btn g" id="ex" title="Exportar carteira para Excel">⬇<span class="hx"> Excel</span></button><button class="btn g" id="out">Sair</button></header>
 <button class="btn g rv" id="rvl" data-p="l" title="Mostrar notícias e calendário" style="display:none;left:0">📰 ›</button><button class="btn g rv" id="rvr" data-p="r" title="Mostrar ranking e gráficos" style="display:none;right:0">‹ 🏆</button>
@@ -1156,16 +1157,16 @@ html,body{overscroll-behavior-y:none}
 <label>Link, @usuário ou ID do canal</label><input id="ydu" placeholder="https://www.youtube.com/@canal  ou  UCxxxxxxxxxxxxxxxxxxxxxx" autocomplete="off">
 <p style="color:var(--mut);font-size:.78rem;margin-top:8px">Dica: no YouTube, abra o canal → <b>Sobre</b> → <b>Compartilhar</b> → <b>Copiar ID do canal</b> e cole aqui. Com o link de @usuário o painel tenta descobrir o canal sozinho (precisa de internet).</p><p id="ydm" style="font-size:.82rem;margin-top:6px"></p>
 <div class="row" style="margin-top:14px"><button class="btn g" id="ydc">Cancelar</button><button class="btn" id="yds">Salvar</button></div></dialog>
-<dialog id="dk"><h3>Configurações</h3><label>Token brapi.dev (opcional)</label><input id="tk" placeholder="Libera todas as ações/FIIs/ETFs">
+<dialog id="dk"><h3>Configurações</h3><label>Token brapi.dev (opcional)</label><input type="password" id="tk" placeholder="Libera todas as ações/FIIs/ETFs">
 <p style="font-size:.8rem;color:var(--mut);margin-top:8px">Sem token, a brapi só libera PETR4, VALE3, ITUB4 e MGLU4. Crie um token grátis em brapi.dev.</p>
-<h3 style="margin-top:18px">☁ Sincronizar entre aparelhos</h3>
+<details style="margin-top:18px"><summary style="cursor:pointer;font-weight:600">☁ Sincronizar entre aparelhos (avançado)</summary><h3 style="margin-top:12px">Sincronizar entre aparelhos</h3>
 <p style="font-size:.8rem;color:var(--mut)">Use o <b>mesmo</b> projeto gratuito do Supabase e o <b>mesmo código</b> no computador e no celular. Os dados são criptografados aqui no navegador antes de sair; o Supabase guarda só texto ilegível.</p>
-<label>Colar configuração de outro aparelho</label><input id="sbp" placeholder="cmdsync:...">
-<label>Project URL</label><input id="sbu" placeholder="https://xxxx.supabase.co" autocomplete="off"><label>Chave anon / publishable</label><input id="sbk" placeholder="eyJ... ou sb_publishable_..." autocomplete="off">
-<label>Código de sincronização</label><div class="row"><input id="sbc" placeholder="gere um código" autocomplete="off"><button class="btn g" id="sbg" style="flex:none">Gerar</button></div>
+<label>Colar configuração de outro aparelho</label><input type="password" id="sbp" placeholder="cmdsync:...">
+<label>Project URL</label><input type="password" id="sbu" placeholder="https://xxxx.supabase.co" autocomplete="off"><label>Chave anon / publishable</label><input type="password" id="sbk" placeholder="eyJ... ou sb_publishable_..." autocomplete="off">
+<label>Código de sincronização</label><div class="row"><input type="password" id="sbc" placeholder="gere um código" autocomplete="off"><button class="btn g" id="sbg" style="flex:none">Gerar</button></div>
 <div class="row" style="margin-top:10px"><button class="btn" id="sbs">Salvar e sincronizar</button><button class="btn g" id="sbn" title="Copia URL, chave e código para colar no outro aparelho">Copiar config.</button></div>
 <details id="sbd" style="margin-top:8px"><summary style="cursor:pointer;font-size:.85rem;color:var(--pri)">SQL de configuração (rodar uma vez no Supabase)</summary><textarea id="sbsql" readonly rows="5" style="width:100%;margin-top:6px;font-size:.7rem;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:8px"></textarea><button class="btn g" id="sbq" style="margin-top:6px">Copiar SQL</button></details>
-<p id="sbm" style="font-size:.8rem;color:var(--mut);margin-top:8px"></p>
+<p id="sbm" style="font-size:.8rem;color:var(--mut);margin-top:8px"></p></details>
 <h3 style="margin-top:18px">Backup dos dados</h3>
 <button class="btn g" id="exs" style="width:100%;margin-top:8px">⬇ Exportar carteira (CSV para Excel)</button><p style="font-size:.8rem;color:var(--mut)">Salva carteira, proventos, gastos, salários e apurações de IR em um arquivo .json. Também importa backups do antigo "Cadê meu dinheiro?".</p>
 <div class="row" style="margin-top:8px"><button class="btn g" id="bk">⬇ Exportar</button><button class="btn g" id="bi">⬆ Importar</button></div><input type="file" id="bf" accept="application/json" style="display:none">
@@ -1173,8 +1174,8 @@ html,body{overscroll-behavior-y:none}
 
 <script>const mem={},mkS=k=>{try{const t=window[k];t.setItem('_t','1');t.removeItem('_t');return t}catch{const o={isMem:1,getItem:x=>x in mem?mem[x]:null,setItem:(x,v)=>{mem[x]=String(v)},removeItem:x=>{delete o[x]}};return o}};
 const LS=mkS('localStorage'),SS=mkS('sessionStorage');
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let HV=LS.hv=='1';const fmtR=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}).replace(/\u00A0/g,' '),fmt=v=>HV?'R$ ••••••':fmtR(v),pc=v=>(v>=0?'+':'')+v.toFixed(2)+'%',cl=v=>v>=0?'up':'dn';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let HV=LS.hv=='1';const fmtR=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}).replace(/\u00A0/g,' '),fmt=v=>HV?'R$ ••••••':fmtR(v),pc=v=>(v>=0?'+':'')+v.toFixed(2).replace('.',',')+'%',cl=v=>v>=0?'up':'dn';
 const CATS={'Renda Fixa':['Tesouro Selic','Tesouro IPCA+','Tesouro Prefixado','CDB','LCI','LCA','LC','CRI','CRA','Debênture','Fundo DI'],'Poupança':[],'Fundos Imobiliários':[],'Ações':[],'ETFs':[],'Criptomoedas':[],'Moedas':[],'Outros':[]};
 const FIX=['Renda Fixa','Poupança'],CG={BTC:'bitcoin',ETH:'ethereum',SOL:'solana',BNB:'binancecoin',XRP:'ripple',ADA:'cardano',DOGE:'dogecoin',USDT:'tether',DOT:'polkadot',LINK:'chainlink',AVAX:'avalanche-2',MATIC:'matic-network'};
 let U=null,D,P={},M={},ch={},cm=new Date(),cdi=[],cdiFrom=null;
@@ -1237,7 +1238,7 @@ function draw(){
  $('#k1').textContent=fmt(tv);$('#k2').textContent=fmt(ti);$('#k3').textContent=fmt(r);$('#k3').className=cl(r);
  $('#k4').textContent=ti?pc(r/ti*100):'0,00%';$('#k4').className=cl(r);
  $('#macro').innerHTML=Object.entries(M).map(([k,v])=>`<div class="chip">${k}<b>${v.t||fmtR(v.p)}</b>${v.c!=null?`<span class="${cl(v.c)}">${pc(v.c)}</span>`:''}</div>`).join('');
- $('#tb').innerHTML=A.map(a=>{const v=val(a),i=inv(a),p=P[K(a)];return`<tr><td><b>${esc(a.name)}</b><br><small style="color:var(--mut)">${isF(a)?(a.sub||'')+' · '+a.rate+'% a.a.':a.qty+' un.'}</small></td><td><span class="tag">${a.cat}</span></td><td>${fmt(i)}</td><td>${fmt(v)}${!isF(a)&&!p?'<br><small class="dn">sem cotação</small>':''}</td><td class="${cl(v-i)}">${fmt(v-i)}<br><small>${i?pc((v-i)/i*100):''}</small></td><td class="${p?cl(p.c):''}">${p&&p.c!=null?pc(p.c):'-'}</td><td style="white-space:nowrap"><button class="btn g" onclick="edt(${a.id})" title="Editar" aria-label="Editar">✏️</button> <button class="btn g" onclick="del(${a.id})" title="Excluir" aria-label="Excluir">🗑</button></td></tr>`}).join('')||'<tr><td colspan=7 style="color:var(--mut);text-align:center;padding:30px">Nenhum ativo ainda. Clique em "+ Novo ativo".</td></tr>';
+ $('#tb').innerHTML=A.map(a=>{const v=val(a),i=inv(a),p=P[K(a)];return`<tr><td><b>${esc(a.name)}</b><br><small style="color:var(--mut)">${isF(a)?(a.sub||'')+' · '+a.rate+'% a.a.':a.qty+' un.'}</small></td><td><span class="tag">${a.cat}</span></td><td>${fmt(i)}</td><td>${fmt(v)}${!isF(a)&&!p?'<br><small class="dn">sem cotação</small>':''}</td><td class="${!isF(a)&&!p?'':cl(v-i)}">${!isF(a)&&!p?'—':fmt(v-i)+'<br><small>'+(i?pc((v-i)/i*100):'')+'</small>'}</td><td class="${p?cl(p.c):''}">${p&&p.c!=null?pc(p.c):'-'}</td><td style="white-space:nowrap"><button class="btn g" onclick="edt(${a.id})" title="Editar" aria-label="Editar">✏️</button> <button class="btn g" onclick="del(${a.id})" title="Excluir" aria-label="Excluir">🗑</button></td></tr>`}).join('')||'<tr><td colspan=7 style="color:var(--mut);text-align:center;padding:30px">Nenhum ativo ainda. Clique em "+ Novo ativo".</td></tr>';
  const cs=getComputedStyle(document.documentElement);Chart.defaults.color=cs.getPropertyValue('--mut');Chart.defaults.borderColor=cs.getPropertyValue('--bd');
  const g={};A.forEach(a=>g[a.cat]=(g[a.cat]||0)+val(a));
  mk('c1','doughnut',{labels:Object.keys(g),datasets:[{data:Object.values(g),backgroundColor:['#5b5bf0','#8b5cf6','#12b76a','#f79009','#06b6d4','#ec4899','#84cc16','#64748b'],borderWidth:0}]},{cutout:'65%',plugins:{legend:{position:'bottom'}}});
@@ -1927,7 +1928,7 @@ const pgUpd=()=>{const a=$('nav button.on'),p=PG[a?a.dataset.s:'dash'];if(!p)ret
 let dockTab,bnSync;
 (function(){
  const nav=$('nav'),hd=$('header'),main=$('main'),ar=$('#ar'),by={};$$('nav button').forEach(b=>by[b.dataset.s]=b);
- [['Investimentos',['dash','cart','mer','brk']],['Finanças pessoais',['gas','irs']],['Agenda',['cal']]].forEach(([t,ks])=>{const l=document.createElement('span');l.className='ng';l.textContent=t;nav.append(l);ks.forEach(k=>nav.append(by[k]))});
+ [['Investimentos',['dash','cart','mer','brk']],['Finanças pessoais',['gas','irs']],['Agenda',['cal']]].forEach(([t,ks])=>{const l=document.createElement('span');l.className='ng';l.textContent=t;nav.append(l);ks.forEach(k=>{if(by[k])nav.append(by[k])})});
  by.dash.querySelector('span:last-child').textContent='Visão geral';by.cal.querySelector('span:last-child').textContent='Agenda';
  /* ferramentas e usuário no rodapé do menu */
  const tl=document.createElement('div');tl.className='sbtools';['rf','tgr','hvb','cld','bell','th','cfg'].forEach(i=>tl.append($('#'+i)));
