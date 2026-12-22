@@ -1029,7 +1029,7 @@ html,body{overscroll-behavior-y:none}
 
 <div id="app">
 <header><div class="logo">💼<span class="lt"> Investimentos</span></div>
-<nav><button data-s="gas" class="on">💧 Gastos</button><button data-s="dash">Investimentos</button><button data-s="cart">Carteira</button><button data-s="mer">Mercado</button><button data-s="brk">Corretoras</button><button data-s="irs">Imposto de Renda</button><button data-s="cal">Calendário</button></nav>
+<nav><button data-s="gas" class="on">💧 Gastos</button><button data-s="dash">Investimentos</button><button data-s="cart">Carteira</button><button data-s="mer">Mercado</button><button data-s="brk">Corretoras</button><button data-s="cal">Calendário</button></nav>
 <span id="st" style="color:var(--mut);font-size:.8rem"></span>
 <button class="btn g" id="rf">⟳</button><button class="btn g on" id="tgl" title="Mostrar/ocultar notícias e calendário econômico">📰</button><button class="btn g on" id="tgr" title="Mostrar/ocultar ranking e gráficos">🏆</button><button class="btn g" id="hvb" title="Ocultar valores">👁</button><button class="btn g" id="cld" title="Sincronização">☁</button><button class="btn g" id="bell" title="Avisos">🔔<span id="bn"></span></button><button class="btn g" id="th">🌙</button><button class="btn g" id="cfg">⚙</button><button class="btn g" id="ex" title="Exportar carteira para Excel">⬇<span class="hx"> Excel</span></button><button class="btn g" id="out">Sair</button></header>
 <button class="btn g rv" id="rvl" data-p="l" title="Mostrar notícias e calendário" style="display:none;left:0">📰 ›</button><button class="btn g rv" id="rvr" data-p="r" title="Mostrar ranking e gráficos" style="display:none;right:0">‹ 🏆</button>
@@ -1924,7 +1924,7 @@ $('#rdtip').textContent=DICAS[Math.floor(Date.now()/864e5)%DICAS.length];
 function rdTick(){if(!rdInit){rdInit=1;rdShow(RDK)}else if(RDK=='cart'||RDK=='rf')rdShow(RDK)}
 /* ===== Layout v2 ===== */
 IC.menu='<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>';
-const PG={dash:['Visão geral',()=>'Olá, '+(U||'').replace(/^./,c=>c.toUpperCase())+' · '+new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})],cart:['Carteira','Seus ativos e proventos em um só lugar'],cal:['Agenda','Eventos, feriados, dividendos e o que falta fazer'],mer:['Mercado','Cotações e gráficos para acompanhar'],gas:['Gastos','Controle do dia a dia e das contas fixas'],irs:['Imposto de Renda','Estimativa do DARF sobre seus investimentos'],brk:['Corretoras','Atalhos e importação da sua posição']};
+const PG={dash:['Visão geral',()=>'Olá'+(U&&!U.includes('@')?', '+U.replace(/^./,c=>c.toUpperCase()):'')+' · '+new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})],cart:['Carteira','Seus ativos e proventos em um só lugar'],cal:['Agenda','Eventos, feriados, dividendos e o que falta fazer'],mer:['Mercado','Cotações e gráficos para acompanhar'],gas:['Gastos','Controle do dia a dia e das contas fixas'],brk:['Corretoras','Atalhos e importação da sua posição']};
 const pgUpd=()=>{const a=$('nav button.on'),p=PG[a?a.dataset.s:'dash'];if(!p)return;$('#pgt').textContent=p[0];$('#pgs').textContent=typeof p[1]=='function'?p[1]():p[1]};
 let dockTab,bnSync;
 (function(){
@@ -1953,7 +1953,7 @@ let dockTab,bnSync;
  /* navegação inferior (celular) */
  const bn=document.createElement('div');bn.id='bnav';bn.innerHTML=[['dash','Início','dash'],['cart','Carteira','wallet'],['gas','Gastos','drop'],['cal','Agenda','calendar'],['more','Mais','menu']].map(([k,l,i])=>`<button data-k="${k}">${ic(i)}<span>${l}</span></button>`).join('');$('#app').append(bn);
  const go=k=>{document.body.classList.remove('dock');by[k].click()},sh=document.createElement('dialog');sh.id='msheet';
- sh.innerHTML='<h3>Mais opções</h3><div class="msg">'+[['mer','Mercado','candle'],['brk','Corretoras','bank'],['irs','Imposto de Renda','percent'],['dock','Radar e notícias','bulb'],['ex','Exportar carteira','down']].map(([k,l,i])=>`<button data-k="${k}">${ic(i)}<span>${l}</span></button>`).join('')+'</div>';document.body.append(sh);
+ sh.innerHTML='<h3>Mais opções</h3><div class="msg">'+[['mer','Mercado','candle'],['brk','Corretoras','bank'],['dock','Radar e notícias','bulb'],['ex','Exportar carteira','down']].map(([k,l,i])=>`<button data-k="${k}">${ic(i)}<span>${l}</span></button>`).join('')+'</div>';document.body.append(sh);
  bnSync=()=>{const a=$('nav button.on'),k=a?a.dataset.s:'dash',act=document.body.classList.contains('dock')?'more':['dash','cart','gas','cal'].includes(k)?k:'more';$$('#bnav button').forEach(b=>b.classList.toggle('on',b.dataset.k==act))};
  bn.onclick=e=>{const b=e.target.closest('button');if(!b)return;b.dataset.k=='more'?sh.showModal():go(b.dataset.k)};
  sh.onclick=e=>{const b=e.target.closest('button');if(!b){if(e.target==sh)sh.close();return}sh.close();const k=b.dataset.k;if(k=='dock'){document.body.classList.add('dock');dockTab(LS.dockTab||'radar');bnSync();scrollTo(0,0)}else if(k=='ex')$('#ex').click();else go(k)};
