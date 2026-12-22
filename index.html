@@ -1037,10 +1037,10 @@ html,body{overflow-x:hidden;max-width:100%}
 <section id="login"><div class="card">
 <div class="logo">💼 Kofre</div><small style="color:var(--mut)">Acompanhe sua carteira em tempo real</small>
 <div class="tabs"><button class="on" id="tl">Entrar</button><button id="tr">Criar conta</button></div>
-<label>Usuário</label><input id="lu" autocomplete="username"><label>Senha</label><input id="lp" type="password" autocomplete="current-password">
+<label>E-mail</label><input id="lu" type="email" autocomplete="email" placeholder="voce@exemplo.com"><label>Senha</label><input id="lp" type="password" autocomplete="current-password">
 <label class="chk" style="margin:10px 0 0"><input type="checkbox" id="sp"> Mostrar senha</label>
 <label class="chk"><input type="checkbox" id="lk" checked> Manter conectado</label>
-<button class="btn" id="lb" style="width:100%">Entrar</button><button class="btn g" id="ldemo" style="width:100%;margin-top:10px">👀 Ver demonstração (sem cadastro)</button><p style="margin-top:10px;text-align:center"><a href="#" id="lf" style="color:var(--pri);font-size:.85rem">Esqueci minha senha</a></p><p id="lm" class="dn" style="margin-top:12px;font-size:.85rem"></p>
+<button class="btn" id="lb" style="width:100%">Entrar</button><button class="btn g" id="ldemo" style="width:100%;margin-top:10px">👀 Ver demonstração (sem cadastro)</button><p style="margin-top:10px;text-align:center"><a href="#" id="lf" style="color:var(--pri);font-size:.85rem">Esqueci minha senha</a></p><p style="margin-top:12px;font-size:.8rem;color:#475569;text-align:center">Já usava o Kofre neste aparelho? Crie a conta com o mesmo e-mail: seus dados guardados aqui são trazidos no primeiro acesso.</p><p id="lm" class="dn" style="margin-top:12px;font-size:.85rem"></p>
 </div><footer class="sitefoot"><p>© 2026 Kofre — carteira, gastos e agenda em um só lugar.</p><nav><a href="/termos.html">Termos de Uso</a><a href="/privacidade.html">Privacidade</a><a href="/guia.html">Guia</a><a href="mailto:imprima.on@gmail.com">imprima.on@gmail.com</a></nav><p>O Kofre é uma ferramenta de organização financeira e não é recomendação de investimento. Rentabilidade passada não garante resultado futuro.</p></footer></section>
 
 <div id="app">
@@ -1152,7 +1152,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <div class="row" style="margin-top:16px"><button class="btn g" id="xbc">Cancelar</button><button class="btn" id="xbs">Salvar</button></div></dialog>
 <dialog id="dk"><h3>Configurações</h3><label>Token brapi.dev (opcional)</label><input type="password" id="tk" placeholder="Libera todas as ações/FIIs/ETFs">
 <p style="font-size:.8rem;color:var(--mut);margin-top:8px">Sem token, a brapi só libera PETR4, VALE3, ITUB4 e MGLU4. Crie um token grátis em brapi.dev.</p>
-<details style="margin-top:18px"><summary style="cursor:pointer;font-weight:600">☁ Sincronizar entre aparelhos (avançado)</summary><h3 style="margin-top:12px">Sincronizar entre aparelhos</h3>
+<details style="margin-top:18px;display:none"><summary style="cursor:pointer;font-weight:600">☁ Sincronizar entre aparelhos (avançado)</summary><h3 style="margin-top:12px">Sincronizar entre aparelhos</h3>
 <p style="font-size:.8rem;color:var(--mut)">Use o <b>mesmo</b> projeto gratuito do Supabase e o <b>mesmo código</b> no computador e no celular. Os dados são criptografados aqui no navegador antes de sair; o Supabase guarda só texto ilegível.</p>
 <label>Colar configuração de outro aparelho</label><input type="password" id="sbp" placeholder="cmdsync:...">
 <label>Project URL</label><input type="password" id="sbu" placeholder="https://xxxx.supabase.co" autocomplete="off"><label>Chave anon / publishable</label><input type="password" id="sbk" placeholder="eyJ... ou sb_publishable_..." autocomplete="off">
@@ -1175,7 +1175,7 @@ let U=null,D,P={},M={},ch={},cm=new Date(),cdi=[],cdiFrom=null;
 const K=a=>a.cat+':'+a.name.toUpperCase(),isF=a=>FIX.includes(a.cat);
 const inv=a=>isF(a)?a.price:a.qty*a.price;
 const val=a=>{if(isF(a)){const d=Math.max(0,(Date.now()-new Date(a.date))/864e5);return a.price*Math.pow(1+a.rate/100,d/365)}const p=P[K(a)];return a.qty*(p?p.p:a.price)};
-const save=q=>{if(U=='demo')return;if(!q)D.upd=Date.now();LS.setItem('inv_'+U,JSON.stringify(D));try{const dk=new Date().toISOString().slice(0,10);if(LS['snapd_'+U]!=dk){LS['snapd_'+U]=dk;LS.setItem('bksnap_'+U,JSON.stringify(D))}}catch(e){}if(!q&&window.syncSoon)syncSoon()};
+const save=q=>{if(U=='demo')return;if(!q)D.upd=Date.now();LS.setItem('inv_'+U,JSON.stringify(D));try{const dk=new Date().toISOString().slice(0,10);if(LS['snapd_'+U]!=dk){LS['snapd_'+U]=dk;LS.setItem('bksnap_'+U,JSON.stringify(D))}}catch(e){}if(!q&&window.cloudSoon)cloudSoon()};
 const hash=async s=>{try{return[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(x=>x.toString(16).padStart(2,'0')).join('')}catch{return btoa(unescape(encodeURIComponent(s)))}};
 const j=async(u,ms=12000)=>{const c=new AbortController(),tm=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(tm)}};
 
@@ -1184,46 +1184,88 @@ function theme(t){document.documentElement.dataset.t=t;LS.theme=t;$('#th').textC
 theme(LS.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
 $('#th').onclick=()=>theme(document.documentElement.dataset.t=='dark'?'light':'dark');
 
-/* ===== Autenticacao =====
-   HOJE: conta local no navegador (users + inv_<usuario> no localStorage).
-   PREPARADO PARA SUPABASE AUTH (nao ativado - faltam credenciais do projeto):
-   1) Criar projeto no Supabase e ativar Auth por e-mail/senha (confirmacao de e-mail ligada).
-   2) Preencher AUTH.supabase.url e AUTH.supabase.anonKey abaixo (chave anon e publica;
-      a protecao real vem das politicas RLS, nunca exponha a service_role no front).
-   3) Tabela public.kofre_data(user_id uuid primary key references auth.users, data jsonb, updated_at timestamptz)
-      com RLS: select/insert/update/delete apenas onde auth.uid() = user_id.
-   4) Trocar o login local por authSignIn/authSignUp/authReset (REST do GoTrue, sem SDK)
-      e migrar inv_<usuario> para kofre_data no primeiro login.
-   5) Configurar redirect de recuperacao de senha para https://usekofre.com.br/
-   Sem esses passos, NAO ativar: cliente perderia acesso aos dados locais atuais. */
-const AUTH={mode:'local',supabase:{url:'',anonKey:''}};
-async function authFetch(path,body){if(AUTH.mode!='supabase'||!AUTH.supabase.url||!AUTH.supabase.anonKey)throw new Error('Supabase Auth nao configurado');
- const r=await fetch(AUTH.supabase.url+'/auth/v1/'+path,{method:'POST',headers:{apikey:AUTH.supabase.anonKey,'Content-Type':'application/json'},body:JSON.stringify(body)});
- const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.msg||d.message||'Falha de autenticacao');return d}
-const authSignIn=(email,password)=>authFetch('token?grant_type=password',{email,password});
-const authSignUp=(email,password)=>authFetch('signup',{email,password});
-const authReset=email=>authFetch('recover',{email});
+/* ===== Autenticação real (Supabase Auth + dados no servidor) =====
+   Login/cadastro/recuperação por e-mail via GoTrue REST (sem SDK).
+   Dados em public.kofre_data(user_id, data jsonb, updated_at) com RLS
+   auth.uid() = user_id: cada conta só lê/grava os próprios dados.
+   A publishable key é pública por desenho; a proteção é o RLS + o token
+   do usuário. NUNCA colocar a service_role aqui.
+   Contas locais antigas (users + inv_<email> neste aparelho) NÃO são
+   apagadas: no primeiro login, se o servidor estiver vazio, os dados
+   locais são migrados; se o servidor já tiver dados, ele manda (com
+   aviso se houver edição local mais nova). Se o servidor falhar, a
+   mensagem é clara e nada é sobrescrito. */
+const AUTH={mode:'supabase',url:'https://mgpgmxoxqoopulemefjv.supabase.co',key:'sb_publishable_ad9ijOyvuxV_ATPO53FcbQ_3hhrJP5P'};
+let ASESS=null,cloudDirty=false,cloudBusy=false,cloudT=null;
+const lmMsg=(m,ok)=>{const e=$('#lm');e.textContent=m;e.className=ok?'up':'dn'};
+const authErr=m=>/invalid login credentials/i.test(m)?'E-mail ou senha incorretos.':/email not confirmed/i.test(m)?'Confirme seu e-mail pelo link que enviamos e depois entre.':/already registered|already exists/i.test(m)?'Este e-mail já tem conta. Use Entrar ou Esqueci minha senha.':/password/i.test(m)&&/least|short|weak/i.test(m)?'Senha muito curta: use pelo menos 6 caracteres.':/rate limit|too many/i.test(m)?'Muitas tentativas. Aguarde um minuto e tente de novo.':/failed to fetch|network/i.test(m)?'Sem conexão com o servidor. Confira sua internet e tente de novo.':m;
+async function authFetch(path,body,method){const r=await fetch(AUTH.url+'/auth/v1/'+path,{method:method||'POST',headers:{apikey:AUTH.key,'Content-Type':'application/json',...(ASESS?{Authorization:'Bearer '+ASESS.access_token}:{})},body:body?JSON.stringify(body):undefined}).catch(()=>{throw new Error('failed to fetch')});
+ const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(authErr(d.msg||d.message||d.error_description||'Falha de autenticação.'));return d}
+function sessSave(s,keep){ASESS=s;const v=JSON.stringify(s);(keep?LS:SS).setItem('kofre_sess',v);(keep?SS:LS).removeItem('kofre_sess')}
+function sessLoad(){try{return JSON.parse(LS.getItem('kofre_sess')||SS.getItem('kofre_sess')||'null')}catch(e){return null}}
+function sessClear(){ASESS=null;LS.removeItem('kofre_sess');SS.removeItem('kofre_sess')}
+async function sessFresh(){if(!ASESS)return null;if(ASESS.expires_at&&ASESS.expires_at*1000>Date.now()+60000)return ASESS;
+ const d=await authFetch('token?grant_type=refresh_token',{refresh_token:ASESS.refresh_token});
+ const keep=!!LS.getItem('kofre_sess');sessSave(d,keep);return ASESS}
+async function restFetch(path,opts){opts=opts||{};await sessFresh();
+ const go=()=>fetch(AUTH.url+'/rest/v1/'+path,{method:opts.method||'GET',headers:{apikey:AUTH.key,Authorization:'Bearer '+ASESS.access_token,'Content-Type':'application/json',...(opts.headers||{})},body:opts.body}).catch(()=>{throw new Error('failed to fetch')});
+ let r=await go();if(r.status==401){ASESS.expires_at=0;await sessFresh();r=await go()}
+ if(!r.ok){const d=await r.json().catch(()=>({}));throw new Error(authErr(d.message||('O servidor respondeu '+r.status+'.')))}
+ const tx=await r.text();return tx?JSON.parse(tx):null}
+const emptyData=()=>({assets:[],events:[],snaps:{},token:'',divs:[],pur:[],cats:[],sal:{},jur:{},rex:{}});
+const hasContent=d=>!!(d&&((d.assets||[]).length||(d.pur||[]).length||(d.events||[]).length||(d.divs||[]).length||Object.keys(d.snaps||{}).length));
+function localDataFor(email){const keys=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('inv_')&&k!='inv_demo')keys.push(k)}}catch(e){}
+ const read=k=>{try{return JSON.parse(LS.getItem(k)||'null')}catch(e){return null}};
+ const mine=read('inv_'+email);if(hasContent(mine))return mine;
+ const others=keys.map(k=>[k.slice(4),read(k)]).filter(x=>hasContent(x[1])).sort((a,b)=>(b[1].upd||0)-(a[1].upd||0));
+ if(others.length&&confirm('Encontrei dados guardados neste aparelho na conta antiga "'+others[0][0]+'".\n\nTrazer esses dados para a conta '+email+'?'))return others[0][1];
+ return null}
+async function cloudLoad(email){const rows=await restFetch('kofre_data?select=data,updated_at&user_id=eq.'+ASESS.user.id);
+ const row=rows&&rows[0],server=row&&hasContent(row.data)?row.data:null,local=localDataFor(email);
+ if(server){const su=row.updated_at?Date.parse(row.updated_at):0;
+  if(local&&(local.upd||0)>su+60000&&confirm('Este aparelho tem alterações mais novas que as do servidor.\n\nOK = usar as deste aparelho e enviá-las.\nCancelar = usar as do servidor.')){cloudDirty=true;return local}
+  return server}
+ if(local){cloudDirty=true;return local}
+ return emptyData()}
+async function cloudPush(){if(!ASESS||U=='demo'||cloudBusy)return;cloudBusy=true;
+ try{await restFetch('kofre_data',{method:'POST',headers:{Prefer:'resolution=merge-duplicates'},body:JSON.stringify({user_id:ASESS.user.id,data:{...D,token:''},updated_at:new Date().toISOString()})});
+  cloudDirty=false;if(typeof sbSt=='function')sbSt('✓ Salvo na sua conta ('+new Date().toLocaleTimeString('pt-BR')+')')}
+ catch(e){cloudDirty=true;if(typeof sbSt=='function')sbSt('⚠ Não consegui salvar no servidor: '+authErr(e.message)+' Seus dados estão guardados neste aparelho e tento de novo.')}
+ cloudBusy=false}
+window.cloudSoon=()=>{if(!ASESS||U=='demo')return;cloudDirty=true;clearTimeout(cloudT);cloudT=setTimeout(cloudPush,1500)};
 
 /* Login */
-let reg=false;const users=()=>JSON.parse(LS.users||'{}');
+let reg=false;
 $('#tl').onclick=()=>tab(false);$('#tr').onclick=()=>tab(true);
-function tab(r){reg=r;$('#tl').classList.toggle('on',!r);$('#tr').classList.toggle('on',r);$('#lb').textContent=r?'Criar conta':'Entrar';$('#lm').textContent=''}
-$('#lb').onclick=async()=>{try{const u=$('#lu').value.trim().toLowerCase(),p=$('#lp').value,us=users();
- if(!u||p.length<4)return $('#lm').textContent='Informe usuário e senha (mín. 4 caracteres).';
- const h=await hash(p);
- if(reg){if(us[u])return $('#lm').textContent='Usuário já existe.';us[u]=h;LS.users=JSON.stringify(us)}
- else if(us[u]!==h)return $('#lm').textContent='Usuário ou senha incorretos.';
- ($('#lk').checked?LS:SS).sess=u;start(u)}catch(e){$('#lm').textContent='Erro: '+e.message}};
+function tab(r){reg=r;$('#tl').classList.toggle('on',!r);$('#tr').classList.toggle('on',r);$('#lb').textContent=r?'Criar conta':'Entrar';$('#lm').textContent='';$('#lp').autocomplete=r?'new-password':'current-password'}
+async function enter(sess,keep){sessSave(sess,keep);const email=(sess.user&&sess.user.email||'').toLowerCase();
+ lmMsg('Carregando seus dados…',1);const data=await cloudLoad(email);try{const loc=JSON.parse(LS.getItem('inv_'+email)||'null');if(loc&&loc.token&&!data.token)data.token=loc.token}catch(e){}start(email,data);
+ if(cloudDirty)cloudPush();else if(typeof sbSt=='function')sbSt('✓ Conta conectada')}
+$('#lb').onclick=async()=>{const email=$('#lu').value.trim().toLowerCase(),p=$('#lp').value;
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return lmMsg('Informe um e-mail válido.');
+ if(p.length<6)return lmMsg('Senha com pelo menos 6 caracteres.');
+ $('#lb').disabled=true;lmMsg(reg?'Criando sua conta…':'Entrando…',1);
+ try{if(reg){const d=await authFetch('signup',{email,password:p});
+   if(d.access_token)await enter(d,$('#lk').checked);
+   else{lmMsg('Conta criada! Enviamos um link de confirmação para '+email+'. Clique nele e depois entre aqui.',1);tab(false)}}
+  else{const d=await authFetch('token?grant_type=password',{email,password:p});await enter(d,$('#lk').checked)}}
+ catch(e){lmMsg(authErr(e.message))}$('#lb').disabled=false};
 $('#lp').onkeydown=e=>{if(e.key=='Enter')$('#lb').click()};$('#lu').onkeydown=e=>{if(e.key=='Enter')$('#lp').focus()};
-$('#lf').onclick=async e=>{e.preventDefault();const u=$('#lu').value.trim().toLowerCase();if(!u)return $('#lm').textContent='Digite seu usuário/e-mail acima e clique de novo.';const us=users();if(!us[u])return $('#lm').textContent='Usuário não encontrado neste aparelho. Use Criar conta.';const np=prompt('Nova senha para '+u+' (mín. 4 caracteres):');if(!np||np.length<4)return $('#lm').textContent='Senha não alterada.';us[u]=await hash(np);LS.users=JSON.stringify(us);$('#lm').textContent='Senha redefinida. Agora clique em Entrar.'};
+$('#lf').onclick=async e=>{e.preventDefault();const email=$('#lu').value.trim().toLowerCase();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return lmMsg('Digite seu e-mail acima e clique de novo.');
+ try{await authFetch('recover?redirect_to='+encodeURIComponent(location.origin+'/'),{email});
+  lmMsg('Se este e-mail tiver conta, enviamos um link para redefinir a senha. Confira sua caixa de entrada.',1)}
+ catch(err){lmMsg(authErr(err.message))}};
 $('#sp').onchange=e=>$('#lp').type=e.target.checked?'text':'password';
-if(!Object.keys(users()).length){tab(true);$('#lm').textContent='Primeiro acesso: escolha um usuário e senha para criar sua conta.'}
-if(LS.isMem)$('#lm').textContent='Aviso: o navegador bloqueou o armazenamento. Abra o arquivo direto no Chrome/Edge para salvar contas e dados.';
+if(LS.isMem)lmMsg('Aviso: o navegador bloqueou o armazenamento. Abra o site direto no Chrome/Edge.');
 $('#ldemo').onclick=()=>start('demo');
-$('#out').onclick=()=>{LS.removeItem('sess');SS.removeItem('sess');location.reload()};
+$('#out').onclick=async()=>{try{if(cloudDirty)await cloudPush();if(ASESS)await authFetch('logout',null)}catch(e){}
+ sessClear();LS.removeItem('sess');SS.removeItem('sess');location.reload()};
 
-function start(u){U=u;D=u=='demo'?exampleData():JSON.parse(LS.getItem('inv_'+u)||'{"assets":[],"events":[],"snaps":{},"token":"","divs":[]}');
- D.divs=D.divs||[];D.pur=D.pur||[];D.cats=D.cats||[];D.sal=D.sal||{};D.jur=D.jur||{};D.rex=D.rex||{};$('#login').style.display='none';$('#app').style.display='block';try{draw()}catch(e){console.error(e)}try{rdTick()}catch(e){}try{if(typeof dockTab=='function')dockTab(LS.dockTab||'radar')}catch(e){}refresh();setInterval(refresh,60000);if(u!='demo')syncNow()}
+function start(u,data){U=u;D=u=='demo'?exampleData():(data||JSON.parse(LS.getItem('inv_'+u)||'null')||emptyData());
+ D.assets=D.assets||[];D.events=D.events||[];D.snaps=D.snaps||{};D.divs=D.divs||[];D.pur=D.pur||[];D.cats=D.cats||[];D.sal=D.sal||{};D.jur=D.jur||{};D.rex=D.rex||{};
+ if(u!='demo')LS.setItem('inv_'+u,JSON.stringify(D));
+ $('#login').style.display='none';$('#app').style.display='block';try{draw()}catch(e){console.error(e)}try{rdTick()}catch(e){}try{if(typeof dockTab=='function')dockTab(LS.dockTab||'radar')}catch(e){}refresh();setInterval(refresh,60000)}
 
 
 /* Navegação */
@@ -1648,18 +1690,8 @@ function sbSt(t){const b=$('#cld');if(b){b.textContent=t[0]=='✓'?'☁✓':t[0]
 function sbApply(d,upd){D=d;D.upd=upd;['divs','pur','cats','assets','events'].forEach(k=>D[k]=D[k]||[]);D.sal=D.sal||{};D.jur=D.jur||{};D.rex=D.rex||{};D.snaps=D.snaps||{};LS.setItem('inv_'+U,JSON.stringify(D));sideSig=tapeSig='';draw()}
 const temDados=()=>D.assets.length||D.pur.length||D.events.length||D.divs.length;
 let sbBusy=false,sbT;
-async function syncNow(){const c=sbCfg();if(U=='demo'||!U||!c.u||!c.k||!c.c){if(U&&$('#cld'))sbSt('Sincronização não configurada (⚙)');return}if(sbBusy)return;sbBusy=true;sbSt('… sincronizando');
- try{const{id,key}=await sbKeys(c.c),rows=await sbRpc('cmd_get',{p_id:id}),row=rows&&rows[0],loc=D.upd||0,push=async()=>{await sbRpc('cmd_put',{p_id:id,p_payload:await enc(key,JSON.stringify(D)),p_upd:D.upd||Date.now()})};
-  if(!row){if(!D.upd)D.upd=Date.now();await push();sbSt('✓ Primeiro envio feito')}
-  else{let baixar=row.upd>loc;
-   if(LS.sbOk!='1'&&temDados()&&row.upd!=loc)baixar=confirm('A nuvem já tem dados (de '+new Date(row.upd).toLocaleString('pt-BR')+').\n\nOK = baixar da nuvem e SUBSTITUIR os dados deste aparelho.\nCancelar = manter os dados deste aparelho e enviá-los para a nuvem.');
-   if(baixar){sbApply(JSON.parse(await dec(key,row.payload)),row.upd);sbSt('✓ Dados baixados da nuvem')}
-   else if(row.upd!=loc||LS.sbOk!='1'){if(!D.upd||D.upd<=row.upd)D.upd=Date.now();await push();sbSt('✓ Enviado para a nuvem')}
-   else sbSt('✓ Já sincronizado ('+new Date().toLocaleTimeString('pt-BR')+')')}
-  LS.sbOk='1'}
- catch(e){sbSt('⚠ '+((e&&e.name=='OperationError')?'Código de sincronização incorreto ou dados corrompidos.':(e&&/Failed to fetch|NetworkError|Load failed/i.test(e.message))?'Sem conexão com o Supabase. Confira a internet e o endereço (Project URL).':(e&&e.message)||'Falha ao sincronizar.'))}
- sbBusy=false}
-window.syncSoon=()=>{clearTimeout(sbT);if(sbCfg().c)sbT=setTimeout(syncNow,1500)};
+async function syncNow(){if(ASESS&&cloudDirty)await cloudPush()}
+window.syncSoon=()=>{if(window.cloudSoon)cloudSoon()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&U)syncNow()});setInterval(()=>{if(U)syncNow()},60000);
 const gerarCod=()=>{const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789',r=crypto.getRandomValues(new Uint8Array(20));return[0,5,10,15].map(i=>[...r.slice(i,i+5)].map(x=>A[x%A.length]).join('')).join('-')};
 $('#sbg').onclick=()=>{$('#sbc').value=gerarCod();$('#sbm').textContent='Código gerado. Anote em lugar seguro: sem ele não dá para recuperar os dados.'};
@@ -1670,7 +1702,7 @@ $('#sbs').onclick=()=>{const u=$('#sbu').value.trim().replace(/\/+$/,''),k=$('#s
  if(!/^https:\/\/[a-z0-9-]+\.supabase\.(co|in)$/i.test(u))return($('#sbm').textContent='Endereço inválido. Ex.: https://abcd1234.supabase.co');if(k.length<20)return($('#sbm').textContent='Cole a chave "anon / publishable".');if(c.length<12)return($('#sbm').textContent='Gere ou cole um código de sincronização (mínimo 12 caracteres).');
  if(LS.sbC!=c||LS.sbU!=u)LS.sbOk='0';LS.sbU=u;LS.sbK=k;LS.sbC=c;SK=null;syncNow()};
 $('#cfg').addEventListener('click',()=>{$('#sbu').value=LS.sbU||'';$('#sbk').value=LS.sbK||'';$('#sbc').value=LS.sbC||''});
-$('#cld').onclick=()=>{if(sbCfg().c)syncNow();else $('#cfg').click()};
+$('#cld').onclick=()=>{if(ASESS){cloudDirty=true;cloudPush()}else $('#cfg').click()};
 
 /* Proventos */
 function divs(){const V=D.divs.slice().sort((a,b)=>b.d.localeCompare(a.d));
@@ -1942,7 +1974,17 @@ let dockTab,bnSync;
 function layTick(){const n=(U||'?'),a=$('#unm');if(a){a.textContent=n.includes('@')?n.split('@')[0]:n;$('#uav').textContent=n.charAt(0).toUpperCase()}$('#dcta').style.display=D.assets.length?'none':'block';pgUpd();bnSync();moveInd()}
 {const _d=draw;draw=function(){_d();try{layTick()}catch(e){}}}
 /* Entrada automática (mantido conectado): por último, depois de tudo definido */
-{const s0=LS.sess||SS.sess;if(s0&&users()[s0])start(s0)}
+{(async()=>{try{const h=new URLSearchParams(location.hash.slice(1));
+ if(h.get('error_description')){history.replaceState(null,'',location.pathname+location.search);lmMsg('O link do e-mail expirou ou já foi usado. Entre ou peça um novo em Esqueci minha senha.');return}
+ if(h.get('access_token')){const sess={access_token:h.get('access_token'),refresh_token:h.get('refresh_token'),expires_at:+h.get('expires_at')||Math.floor(Date.now()/1000)+3600,user:null};
+  history.replaceState(null,'',location.pathname+location.search);ASESS=sess;
+  sess.user=await authFetch('user',null,'GET');
+  if(h.get('type')=='recovery'){const np=prompt('Defina sua nova senha (mín. 6 caracteres):');
+   if(np&&np.length>=6){await authFetch('user',{password:np},'PUT');alert('Senha alterada. Você já está dentro da sua conta.')}
+   else alert('Senha não alterada. Você entrou com o link do e-mail.')}
+  await enter(sess,true);return}
+ const s0=sessLoad();if(s0&&s0.refresh_token){ASESS=s0;await sessFresh();await enter(ASESS,!!LS.getItem('kofre_sess'))}}
+ catch(e){sessClear();lmMsg('Sua sessão expirou ou o servidor não respondeu ('+authErr(e.message)+'). Entre de novo; seus dados locais não foram apagados.')}})()}
 </script><script>
 /* Aplicativo: service worker + instalação */
 (()=>{const ok=location.protocol.startsWith('http');
