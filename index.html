@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-t="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#060f24"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png">
-<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Investimentos"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Kofre"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="format-detection" content="telephone=no">
 <title>Kofre</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap" rel="stylesheet"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
@@ -1028,14 +1028,14 @@ html,body{overscroll-behavior-y:none}
 </div></section>
 
 <div id="app">
-<header><div class="logo">💼<span class="lt"> Investimentos</span></div>
-<nav><button data-s="gas" class="on">💧 Gastos</button><button data-s="dash">Investimentos</button><button data-s="cart">Carteira</button><button data-s="mer">Mercado</button><button data-s="brk">Corretoras</button><button data-s="cal">Calendário</button></nav>
+<header><div class="logo">💼<span class="lt"> Kofre</span></div>
+<nav><button data-s="gas" class="on">💧 Gastos</button><button data-s="dash">Investimentos</button><button data-s="cart">Carteira</button><button data-s="brk">Corretoras</button><button data-s="cal">Calendário</button></nav>
 <span id="st" style="color:var(--mut);font-size:.8rem"></span>
 <button class="btn g" id="rf">⟳</button><button class="btn g on" id="tgl" title="Mostrar/ocultar notícias e calendário econômico">📰</button><button class="btn g on" id="tgr" title="Mostrar/ocultar ranking e gráficos">🏆</button><button class="btn g" id="hvb" title="Ocultar valores">👁</button><button class="btn g" id="cld" title="Sincronização">☁</button><button class="btn g" id="bell" title="Avisos">🔔<span id="bn"></span></button><button class="btn g" id="th">🌙</button><button class="btn g" id="cfg">⚙</button><button class="btn g" id="ex" title="Exportar carteira para Excel">⬇<span class="hx"> Excel</span></button><button class="btn g" id="out">Sair</button></header>
 <button class="btn g rv" id="rvl" data-p="l" title="Mostrar notícias e calendário" style="display:none;left:0">📰 ›</button><button class="btn g rv" id="rvr" data-p="r" title="Mostrar ranking e gráficos" style="display:none;right:0">‹ 🏆</button>
 <div id="wrap"><aside id="al"><button class="btn g hb" data-p="l">Ocultar painel ✕</button><div class="card"><h3>📰 Notícias do mercado</h3><div id="nw" class="tvb"></div></div>
 <div class="card"><h3>🗓 Calendário econômico</h3><div id="ev" class="tvb"></div></div>
-<div class="card" id="ytc"><h3>▶ YouTube · meus canais</h3><div id="ytch"></div>
+<div class="card" id="ytc" style="display:none"><h3>▶ YouTube · meus canais</h3><div id="ytch"></div>
 <div id="yta" class="row" style="display:none;flex-wrap:wrap;margin-top:6px"><button class="btn g" id="ytu">Últimos vídeos</button><button class="btn g" id="ytl">Ao vivo</button><a class="btn g" id="yto" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">Abrir ↗</a><button class="btn g" id="yte" title="Editar canal">✏️</button><button class="btn g" id="ytd" title="Excluir canal">🗑</button></div>
 <div class="ytbox" id="ytbox"><p class="ytph">Adicione um canal que você segue em <b>+ Canal</b> ou cole o link de um vídeo para assistir aqui.</p></div>
 <div class="row" style="margin-top:10px"><input id="ytq" placeholder="Colar link de vídeo, ao vivo ou playlist"><button class="btn" id="ytp" style="flex:none">Assistir</button></div>
@@ -1330,7 +1330,7 @@ $('#ks').onclick=()=>{D.token=$('#tk').value.trim();save();$('#dk').close();refr
 let tapeSig='';
 const tsym=a=>a.cat=='Criptomoedas'?'BINANCE:'+a.name.toUpperCase()+'BRL':a.cat=='Moedas'?'FX_IDC:'+a.name.toUpperCase()+'BRL':['Ações','Fundos Imobiliários','ETFs'].includes(a.cat)?'BMFBOVESPA:'+a.name.toUpperCase():null;
 function tape(){const L=[];D.assets.forEach(a=>{const t=tsym(a);if(t&&!L.includes(t))L.push(t)});
- ['BMFBOVESPA:IBOV','FX_IDC:USDBRL','BMFBOVESPA:WIN1!','BMFBOVESPA:WDO1!','BMFBOVESPA:ITUB4','BMFBOVESPA:BBDC4','BMFBOVESPA:BBAS3','BMFBOVESPA:PETR4','BMFBOVESPA:VALE3','BINANCE:BTCBRL'].forEach(t=>{if(!L.includes(t))L.push(t)});
+ ['BMFBOVESPA:IBOV','AMEX:EWZ','FX_IDC:USDBRL','FX_IDC:EURBRL','BMFBOVESPA:WIN1!','BMFBOVESPA:WDO1!','BMFBOVESPA:ITUB4','BMFBOVESPA:BBDC4','BMFBOVESPA:BBAS3','BMFBOVESPA:PETR4','BMFBOVESPA:VALE3','BINANCE:BTCBRL'].forEach(t=>{if(!L.includes(t))L.push(t)});
  const th=document.documentElement.dataset.t,sig=L.join()+th;if(sig==tapeSig)return;tapeSig=sig;
  const box=$('#tape');box.innerHTML='';const w=document.createElement('div');w.className='tradingview-widget-container';
  const i=document.createElement('div');i.className='tradingview-widget-container__widget';
@@ -1924,7 +1924,7 @@ $('#rdtip').textContent=DICAS[Math.floor(Date.now()/864e5)%DICAS.length];
 function rdTick(){if(!rdInit){rdInit=1;rdShow(RDK)}else if(RDK=='cart'||RDK=='rf')rdShow(RDK)}
 /* ===== Layout v2 ===== */
 IC.menu='<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>';
-const PG={dash:['Visão geral',()=>'Olá'+(U&&!U.includes('@')?', '+U.replace(/^./,c=>c.toUpperCase()):'')+' · '+new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})],cart:['Carteira','Seus ativos e proventos em um só lugar'],cal:['Agenda','Eventos, feriados, dividendos e o que falta fazer'],mer:['Mercado','Cotações e gráficos para acompanhar'],gas:['Gastos','Controle do dia a dia e das contas fixas'],brk:['Corretoras','Atalhos e importação da sua posição']};
+const PG={dash:['Visão geral',()=>'Olá'+(U&&!U.includes('@')?', '+U.replace(/^./,c=>c.toUpperCase()):'')+' · '+new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})],cart:['Carteira','Seus ativos e proventos em um só lugar'],cal:['Agenda','Eventos, feriados, dividendos e o que falta fazer'],gas:['Gastos','Controle do dia a dia e das contas fixas'],brk:['Corretoras','Atalhos e importação da sua posição']};
 const pgUpd=()=>{const a=$('nav button.on'),p=PG[a?a.dataset.s:'dash'];if(!p)return;$('#pgt').textContent=p[0];$('#pgs').textContent=typeof p[1]=='function'?p[1]():p[1]};
 let dockTab,bnSync;
 (function(){
@@ -1953,7 +1953,7 @@ let dockTab,bnSync;
  /* navegação inferior (celular) */
  const bn=document.createElement('div');bn.id='bnav';bn.innerHTML=[['dash','Início','dash'],['cart','Carteira','wallet'],['gas','Gastos','drop'],['cal','Agenda','calendar'],['more','Mais','menu']].map(([k,l,i])=>`<button data-k="${k}">${ic(i)}<span>${l}</span></button>`).join('');$('#app').append(bn);
  const go=k=>{document.body.classList.remove('dock');by[k].click()},sh=document.createElement('dialog');sh.id='msheet';
- sh.innerHTML='<h3>Mais opções</h3><div class="msg">'+[['mer','Mercado','candle'],['brk','Corretoras','bank'],['dock','Radar e notícias','bulb'],['ex','Exportar carteira','down']].map(([k,l,i])=>`<button data-k="${k}">${ic(i)}<span>${l}</span></button>`).join('')+'</div>';document.body.append(sh);
+ sh.innerHTML='<h3>Mais opções</h3><div class="msg">'+[['brk','Corretoras','bank'],['dock','Radar e notícias','bulb'],['ex','Exportar carteira','down']].map(([k,l,i])=>`<button data-k="${k}">${ic(i)}<span>${l}</span></button>`).join('')+'</div>';document.body.append(sh);
  bnSync=()=>{const a=$('nav button.on'),k=a?a.dataset.s:'dash',act=document.body.classList.contains('dock')?'more':['dash','cart','gas','cal'].includes(k)?k:'more';$$('#bnav button').forEach(b=>b.classList.toggle('on',b.dataset.k==act))};
  bn.onclick=e=>{const b=e.target.closest('button');if(!b)return;b.dataset.k=='more'?sh.showModal():go(b.dataset.k)};
  sh.onclick=e=>{const b=e.target.closest('button');if(!b){if(e.target==sh)sh.close();return}sh.close();const k=b.dataset.k;if(k=='dock'){document.body.classList.add('dock');dockTab(LS.dockTab||'radar');bnSync();scrollTo(0,0)}else if(k=='ex')$('#ex').click();else go(k)};
