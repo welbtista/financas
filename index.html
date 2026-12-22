@@ -1938,10 +1938,10 @@ let dockTab,bnSync;
  const cN=$('#nw').closest('.card'),cE=$('#ev').closest('.card'),cK=$('#rk').closest('.card');
  $('#rd').dataset.tab='radar';$('#mc').dataset.tab='mercado';cN.dataset.tab=cE.dataset.tab='noticias';$('#ytc').dataset.tab='youtube';
  ar.append(cN,cE,$('#ytc'));$('#al').remove();
- const dt=document.createElement('div');dt.id='dtabs';dt.innerHTML=[['radar','Radar','bulb'],['mercado','Mercado','candle'],['noticias','Notícias','news'],['youtube','YouTube','yt']].map(([k,l,i])=>`<button data-k="${k}">${ic(i)}<span>${l}</span></button>`).join('');
+ const dt=document.createElement('div');dt.id='dtabs';dt.innerHTML=[['radar','Radar','bulb'],['mercado','Mercado','candle'],['noticias','Notícias','news']].map(([k,l,i])=>`<button data-k="${k}">${ic(i)}<span>${l}</span></button>`).join('');
  const hb=ar.querySelector('.hb');hb.textContent='✕';hb.title='Ocultar painel';dt.append(hb);ar.prepend(dt);
  dockTab=(k,b)=>{LS.dockTab=k;ar.dataset.tab=k;$$('#dtabs button[data-k]').forEach(x=>x.classList.toggle('on',x.dataset.k==k));if(b!==false){if(k=='noticias'){tv('nw','timeline',{feedMode:'market',market:'stock',displayMode:'regular'},560);tv('ev','events',{importanceFilter:'-1,0,1',countryFilter:'br,us,eu,cn,gb,jp'},560)}else if(k=='mercado')moBuild()}};
- dt.onclick=e=>{const b=e.target.closest('button[data-k]');if(b)dockTab(b.dataset.k)};dockTab(['radar','mercado','noticias','youtube'].includes(LS.dockTab)?LS.dockTab:'radar',false);
+ dt.onclick=e=>{const b=e.target.closest('button[data-k]');if(b)dockTab(b.dataset.k)};dockTab(['radar','mercado','noticias'].includes(LS.dockTab)?LS.dockTab:'radar',false);
  /* dashboard: ranking e agenda lado a lado + boas-vindas */
  const dash=$('#dash'),rw=document.createElement('div');rw.className='grid d2';const ag=document.createElement('div');ag.className='card';ag.innerHTML='<h3>🗓 Próximos eventos</h3><div id="dnx"></div>';rw.append(cK,ag);dash.insertBefore(rw,$('#c5').closest('.card'));
  const cta=document.createElement('div');cta.id='dcta';cta.className='card';cta.innerHTML='<h3>Bem-vindo ao seu painel</h3><p>Comece em 3 passos rápidos:</p><ol class="obs"><li><b>Cadastre seus ativos</b> ou importe a posição da corretora.</li><li><b>Explore o Radar</b>, com ideias e dicas para quem está começando.</li><li><b>Crie eventos e alertas</b> na agenda para não esquecer nada.</li></ol><div class="obb"><button class="btn" id="obadd">+ Novo ativo</button><button class="btn g" id="obimp">Importar minha posição</button></div>';dash.prepend(cta);
