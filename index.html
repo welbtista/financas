@@ -1032,6 +1032,13 @@ html,body{overflow-x:hidden;max-width:100%}
 #login .sitefoot{color:#475569;border-top-color:#e2e8f0;margin-top:16px;padding-bottom:6px}
 #login .sitefoot a{color:#4f46e5}
 @media(max-width:1099px){#app .sitefoot{padding-bottom:104px}}
+
+/* Login desktop limpo: app escondido ate entrar */
+body:not(.in-app) #app,body:not(.in-app) header,body:not(.in-app) #bnav,body:not(.in-app) #instbtn,body:not(.in-app) #insthint{display:none!important}
+#login{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px 12px}
+#login .card{margin:auto}
+#login .sitefoot{margin-top:auto;padding:10px 8px 4px;border-top:0;font-size:.72rem;line-height:1.45}
+#login .sitefoot nav{margin:2px 0}
 </style></head><body>
 
 <section id="login"><div class="card">
@@ -1265,7 +1272,7 @@ $('#out').onclick=async()=>{try{if(cloudDirty)await cloudPush();if(ASESS)await a
 function start(u,data){U=u;D=u=='demo'?exampleData():(data||JSON.parse(LS.getItem('inv_'+u)||'null')||emptyData());
  D.assets=D.assets||[];D.events=D.events||[];D.snaps=D.snaps||{};D.divs=D.divs||[];D.pur=D.pur||[];D.cats=D.cats||[];D.sal=D.sal||{};D.jur=D.jur||{};D.rex=D.rex||{};
  if(u!='demo')LS.setItem('inv_'+u,JSON.stringify(D));
- $('#login').style.display='none';$('#app').style.display='block';try{draw()}catch(e){console.error(e)}try{rdTick()}catch(e){}try{if(typeof dockTab=='function')dockTab(LS.dockTab||'radar')}catch(e){}refresh();setInterval(refresh,60000)}
+ document.body.classList.add('in-app');$('#login').style.display='none';$('#app').style.display='block';try{draw()}catch(e){console.error(e)}try{rdTick()}catch(e){}try{if(typeof dockTab=='function')dockTab(LS.dockTab||'radar')}catch(e){}refresh();setInterval(refresh,60000)}
 
 
 /* Navegação */
