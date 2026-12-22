@@ -508,7 +508,7 @@ dialog::backdrop{
 #ar>.card{display:none}
 #ar[data-tab=radar]>.card[data-tab=radar],
 #ar[data-tab=mercado]>.card[data-tab=mercado],
-#ar[data-tab=noticias]>.card[data-tab=noticias],
+#ar[data-tab=noticias]>.card[data-tab=noticias]{
   display:block; animation:rise .5s cubic-bezier(.2,.8,.2,1) backwards;
 }
 #ar>.card+.card{margin-top:16px}
@@ -1194,7 +1194,7 @@ $('#ldemo').onclick=()=>start('demo');
 $('#out').onclick=()=>{LS.removeItem('sess');SS.removeItem('sess');location.reload()};
 
 function start(u){U=u;D=u=='demo'?exampleData():JSON.parse(LS.getItem('inv_'+u)||'{"assets":[],"events":[],"snaps":{},"token":"","divs":[]}');
- D.divs=D.divs||[];D.pur=D.pur||[];D.cats=D.cats||[];D.sal=D.sal||{};D.jur=D.jur||{};D.rex=D.rex||{};$('#login').style.display='none';$('#app').style.display='block';try{draw()}catch(e){console.error(e)}try{rdTick()}catch(e){}refresh();setInterval(refresh,60000);if(u!='demo')syncNow()}
+ D.divs=D.divs||[];D.pur=D.pur||[];D.cats=D.cats||[];D.sal=D.sal||{};D.jur=D.jur||{};D.rex=D.rex||{};$('#login').style.display='none';$('#app').style.display='block';try{draw()}catch(e){console.error(e)}try{rdTick()}catch(e){}try{if(typeof dockTab=='function')dockTab(LS.dockTab||'radar')}catch(e){}refresh();setInterval(refresh,60000);if(u!='demo')syncNow()}
 
 
 /* Navegação */
@@ -1293,7 +1293,7 @@ function rank(){const A=D.assets.map(a=>{const i=inv(a),v=val(a);return{n:a.name
  const em='<p style="color:var(--mut);font-size:.9rem">Cadastre ativos na aba Carteira para ver o ranking.</p>';
  $('#rk').innerHTML=A.length?[...A].sort((a,b)=>b.r-a.r).slice(0,8).map(row).join(''):em;
  $('#pw').innerHTML=A.length?[...A].sort((a,b)=>b.v-a.v).slice(0,5).map(a=>`<div class="rk"><div style="flex:1;min-width:0"><b>${esc(a.n)}</b><i style="width:${Math.max(3,a.v/tv*100)}%;background:var(--pri)"></i></div><b style="flex:none">${(a.v/tv*100).toFixed(1)}%</b></div>`).join(''):em}
-function tv(id,name,cfg,h){const b=$('#'+id);b.innerHTML='';const w=document.createElement('div');w.className='tradingview-widget-container';
+function tv(id,name,cfg,h){const b=$('#'+id);if(!b)return;b.innerHTML='';const w=document.createElement('div');w.className='tradingview-widget-container';
  const i=document.createElement('div');i.className='tradingview-widget-container__widget';const sc=document.createElement('script');
  sc.src='https://s3.tradingview.com/external-embedding/embed-widget-'+name+'.js';sc.async=true;
  sc.innerHTML=JSON.stringify({colorTheme:document.documentElement.dataset.t,isTransparent:true,locale:'br',width:'100%',height:h,...cfg});w.append(i,sc);b.append(w)}
@@ -1509,8 +1509,8 @@ const moH=()=>{const c=$('#mc');return c.classList.contains('fs')?Math.max(380,i
 const mcList=()=>{const L=[['IBOV','BMFBOVESPA:IBOV'],['Mini Índice (WIN)','BMFBOVESPA:WIN1!'],['Mini Dólar (WDO)','BMFBOVESPA:WDO1!'],['Dólar (USDBRL)','FX_IDC:USDBRL'],['Bitcoin (BTCBRL)','BINANCE:BTCBRL'],['S&P 500','FOREXCOM:SPXUSD'],['PETR4','BMFBOVESPA:PETR4'],['VALE3','BMFBOVESPA:VALE3'],['ITUB4','BMFBOVESPA:ITUB4']];
  D.assets.forEach(a=>{const t=tsym(a);if(t&&!L.some(l=>l[1]==t))L.unshift([t.split(':')[1],t])});if(window.MCX&&!L.some(l=>l[1]==MCX))L.unshift([MCX.split(':')[1],MCX]);return L};
 function fillMcs(){const v=$('#mcs').value,L=mcList();$('#mcs').innerHTML=L.map(l=>`<option value="${esc(l[1])}">${esc(l[0])}</option>`).join('');$('#mcs').value=L.some(l=>l[1]==v)?v:L[0][1]}
-function moBuild(){fillMcs();if(LS.mfi=='1'){fiiUI();tv('mo','advanced-chart',{theme:document.documentElement.dataset.t,symbol:'BMFBOVESPA:'+(LS.fiiC||'MXRF11'),interval:'D',timezone:'America/Sao_Paulo',style:'1',allow_symbol_change:true,withdateranges:true,hide_side_toolbar:true,save_image:false,calendar:false},moH());return}if(LS.mcd=='1')tv('mo','advanced-chart',{theme:document.documentElement.dataset.t,symbol:$('#mcs').value,interval:'D',timezone:'America/Sao_Paulo',style:'1',allow_symbol_change:true,withdateranges:true,hide_side_toolbar:true,save_image:false,calendar:false},moH());
- else if(MOT)tv('mo','market-overview',{dateRange:'12M',showChart:true,showSymbolLogo:true,showFloatingTooltip:true,tabs:MOT},moH())}
+function moBuild(){if(!D||!D.assets)return;fillMcs();if(LS.mfi=='1'){fiiUI();tv('mo','advanced-chart',{theme:document.documentElement.dataset.t,symbol:'BMFBOVESPA:'+(LS.fiiC||'MXRF11'),interval:'D',timezone:'America/Sao_Paulo',style:'1',allow_symbol_change:true,withdateranges:true,hide_side_toolbar:true,save_image:false,calendar:false},moH());return}if(LS.mcd=='1')tv('mo','advanced-chart',{theme:document.documentElement.dataset.t,symbol:$('#mcs').value,interval:'D',timezone:'America/Sao_Paulo',style:'1',allow_symbol_change:true,withdateranges:true,hide_side_toolbar:true,save_image:false,calendar:false},moH());
+ else tv('mo','market-overview',{dateRange:'12M',showChart:true,showSymbolLogo:true,showFloatingTooltip:true,tabs:MOT||[{title:'Índices',symbols:[{s:'BMFBOVESPA:IBOV',d:'Ibovespa'},{s:'AMEX:EWZ',d:'EWZ'}]},{title:'Moedas',symbols:[{s:'FX_IDC:USDBRL',d:'Dólar'},{s:'FX_IDC:EURBRL',d:'Euro'}]},{title:'Ações',symbols:['PETR4','VALE3','ITUB4','BBDC4','BBAS3','WEGE3'].map(x=>({s:'BMFBOVESPA:'+x}))}]},moH())}
 $('#mcd').onclick=()=>{LS.mfi='0';LS.mcd=LS.mcd=='1'?'0':'1';mcSet();moBuild()};$('#mcs').onchange=()=>moBuild();
 function mcSet(){const c=$('#mc'),pn=LS.pinMo=='1',mn=LS.minMo=='1',fs=c.classList.contains('fs');
  if(pn||fs){if(c.parentElement!=document.body)document.body.append(c)}else if(c.parentElement!=$('#ar'))$('#ar').append(c);
@@ -1862,9 +1862,9 @@ async function rdShow(k,force){RDK=k;LS.rdT=k;rdTabs();const b=$('#rdb');
  const c=RC[k];if(c&&!force&&Date.now()-c.t<18e5){b.innerHTML=rdHtml(c);$('#rdu').textContent='Atualizado às '+new Date(c.t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});return}
  b.innerHTML='<div class="rdsk"></div><div class="rdsk"></div><div class="rdsk"></div>';
  try{const r=await RDL[k]();RC[k]={...r,t:Date.now()};if(RDK==k){b.innerHTML=rdHtml(r);$('#rdu').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}}
- catch(e){if(RDK==k){b.innerHTML='<p class="rdw">Não consegui carregar os dados agora (a fonte externa pode estar fora do ar ou bloqueada). Tente de novo em instantes. Enquanto isso, um guia rápido:</p>'+(RDEDU.has(k)?rdHtml(rdEdu(k)):'');$('#rdu').textContent='Tentar de novo'}}}
+ catch(e){if(RDK==k){let fb='';try{fb=rdHtml(rdCart())+rdHtml(rdRf())}catch(_){}b.innerHTML='<p class="rdw">Não consegui carregar os dados agora (a fonte externa pode estar fora do ar ou bloqueada). Tente de novo em instantes. Enquanto isso, o que dá para ver sem internet:</p>'+(RDEDU.has(k)?rdHtml(rdEdu(k)):'')+fb;$('#rdu').textContent='Tentar de novo'}}}
 const RDEDU=new Set(['acoes','fiis']);
-function rdChart(sym){const c=$('#mc'),bar=c.querySelector('.fold-bar');if(c.classList.contains('folded')&&bar)bar.click();
+function rdChart(sym){if(typeof dockTab=='function')dockTab('mercado');const c=$('#mc'),bar=c.querySelector('.fold-bar');if(c.classList.contains('folded')&&bar)bar.click();
  if(sym.startsWith('FII:')){LS.mfi='1';mcSet();fiiGo(sym.slice(4))}
  else{LS.mfi='0';LS.mcd='1';mcSet();window.MCX=sym;fillMcs();$('#mcs').value=sym;moBuild()}
  c.scrollIntoView({behavior:'smooth',block:'nearest'})}
@@ -1888,9 +1888,9 @@ let dockTab,bnSync;
  /* painel único à direita, em abas */
  const cN=$('#nw').closest('.card'),cE=$('#ev').closest('.card'),cK=$('#rk').closest('.card');
  $('#rd').dataset.tab='radar';$('#mc').dataset.tab='mercado';cN.dataset.tab=cE.dataset.tab='noticias'; ar.append(cN,cE);$('#al').remove();
- const dt=document.createElement('div');dt.id='dtabs';dt.style.display='none';document.body.classList.remove('dock');dt.innerHTML=[['radar','Radar','bulb'],['mercado','Mercado','candle'],['noticias','Notícias','news']].map(([k,l,i])=>`<button data-k="${k}">${ic(i)}<span>${l}</span></button>`).join('');
+ const dt=document.createElement('div');dt.id='dtabs';dt.innerHTML=[['radar','Radar','bulb'],['mercado','Mercado','candle'],['noticias','Notícias','news']].map(([k,l,i])=>`<button data-k="${k}">${ic(i)}<span>${l}</span></button>`).join('');
  const hb=ar.querySelector('.hb');hb.textContent='✕';hb.title='Ocultar painel';dt.append(hb);ar.prepend(dt);
- dockTab=(k,b)=>{LS.dockTab=k;ar.dataset.tab=k;$$('#dtabs button[data-k]').forEach(x=>x.classList.toggle('on',x.dataset.k==k));if(b!==false){if(k=='noticias'){tv('nw','timeline',{feedMode:'market',market:'stock',displayMode:'regular'},560);tv('ev','events',{importanceFilter:'-1,0,1',countryFilter:'br,us,eu,cn,gb,jp'},560)}else if(k=='mercado')moBuild()}};
+ dockTab=(k,b)=>{if(!['radar','mercado','noticias'].includes(k))k='radar';LS.dockTab=k;ar.dataset.tab=k;$$('#dtabs button[data-k]').forEach(x=>x.classList.toggle('on',x.dataset.k==k));$$('#ar>.card[data-tab="'+k+'"]').forEach(c=>c.classList.remove('folded'));if(b!==false){try{if(k=='noticias'){tv('nw','timeline',{feedMode:'market',market:'stock',displayMode:'regular'},560);tv('ev','events',{importanceFilter:'-1,0,1',countryFilter:'br,us,eu,cn,gb,jp'},560)}else if(k=='mercado')moBuild();else if(D)rdTick()}catch(e){console.error('dockTab',k,e)}}};
  dt.onclick=e=>{const b=e.target.closest('button[data-k]');if(b)dockTab(b.dataset.k)};dockTab(['radar','mercado','noticias'].includes(LS.dockTab)?LS.dockTab:'radar',false);
  /* dashboard: ranking e agenda lado a lado + boas-vindas */
  const dash=$('#dash'),rw=document.createElement('div');rw.className='grid d2';const ag=document.createElement('div');ag.className='card';ag.innerHTML='<h3>🗓 Próximos eventos</h3><div id="dnx"></div>';rw.append(cK,ag);dash.insertBefore(rw,$('#c5').closest('.card'));
@@ -1906,7 +1906,7 @@ let dockTab,bnSync;
  sh.innerHTML='<h3>Mais opções</h3><div class="msg">'+[['brk','Corretoras','bank'],['dock','Radar e notícias','bulb'],['ex','Exportar carteira','down']].map(([k,l,i])=>`<button data-k="${k}">${ic(i)}<span>${l}</span></button>`).join('')+'</div>';document.body.append(sh);
  bnSync=()=>{const a=$('nav button.on'),k=a?a.dataset.s:'dash',act=document.body.classList.contains('dock')?'more':['dash','cart','gas','cal'].includes(k)?k:'more';$$('#bnav button').forEach(b=>b.classList.toggle('on',b.dataset.k==act))};
  bn.onclick=e=>{const b=e.target.closest('button');if(!b)return;b.dataset.k=='more'?sh.showModal():go(b.dataset.k)};
- sh.onclick=e=>{const b=e.target.closest('button');if(!b){if(e.target==sh)sh.close();return}sh.close();const k=b.dataset.k;if(k=='dock'){document.body.classList.add('dock');dockTab(LS.dockTab||'radar');bnSync();scrollTo(0,0)}else if(k=='ex')$('#ex').click();else go(k)};
+ sh.onclick=e=>{const b=e.target.closest('button');if(!b){if(e.target==sh)sh.close();return}sh.close();const k=b.dataset.k;if(k=='dock'){LS.panR='1';pan();document.body.classList.add('dock');dockTab(LS.dockTab||'radar');bnSync();scrollTo(0,0)}else if(k=='ex')$('#ex').click();else go(k)};
  $$('nav button').forEach(b=>b.addEventListener('click',()=>{document.body.classList.remove('dock');requestAnimationFrame(()=>{bnSync();pgUpd()});scrollTo({top:0})}));
  requestAnimationFrame(()=>{moveInd();bnSync();pgUpd()});
 })();
