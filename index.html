@@ -1003,6 +1003,23 @@ html,body{overscroll-behavior-y:none}
 #insthint{position:fixed; left:12px; right:12px; bottom:calc(88px + env(safe-area-inset-bottom,0px)); z-index:60; display:flex; gap:10px; align-items:center; padding:12px 14px; border-radius:14px; background:var(--card); border:1px solid var(--pri); font-size:.85rem; line-height:1.4; box-shadow:0 14px 40px -12px rgba(0,0,0,.55)}
 #insthint button{flex:none}
 @media (min-width:1100px){#instbtn{bottom:20px}#insthint{left:auto;width:360px;bottom:20px}}
+
+/* Login claro + mobile (pedido 2026-12-22) */
+html,body{overflow-x:hidden;max-width:100%}
+#login{background:linear-gradient(160deg,#eef2ff,#f8fafc 60%,#e0e7ff);padding:16px;box-sizing:border-box;width:100%}
+#login::before,#login::after{display:none}
+#login .card{width:min(420px,calc(100vw - 32px));box-sizing:border-box;background:#fff;color:#0f172a;border:1px solid #e2e8f0;box-shadow:0 20px 50px -20px rgba(15,23,42,.25);--tx:#0f172a;--mut:#475569;--bd:#e2e8f0;--bg:#f8fafc;--bg2:#f1f5f9;--pri:#4f46e5;--pri2:#7c3aed}
+#login .logo,#login small{color:#0f172a}
+#login small{color:#475569}
+#login label{color:#334155}
+#login input:not([type=checkbox]){background:#fff;color:#0f172a;border:1px solid #cbd5e1;width:100%;box-sizing:border-box}
+#login input::placeholder{color:#64748b}
+#login .tabs{background:#f1f5f9}
+#login .tabs button{color:#475569}
+#login .tabs button.on{color:#fff}
+#login #ldemo{background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe}
+#login #lf{color:#4f46e5}
+@media(max-width:480px){#login .card{padding:24px 20px}}
 </style></head><body>
 
 <section id="login"><div class="card">
