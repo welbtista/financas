@@ -1184,7 +1184,7 @@ const inv=a=>isF(a)?a.price:a.qty*a.price;
 const val=a=>{if(isF(a)){const d=Math.max(0,(Date.now()-new Date(a.date))/864e5);return a.price*Math.pow(1+a.rate/100,d/365)}const p=P[K(a)];return a.qty*(p?p.p:a.price)};
 const save=q=>{if(!q)D.upd=Date.now();LS.setItem('inv_'+U,JSON.stringify(D));if(!q&&window.syncSoon)syncSoon()};
 const hash=async s=>{try{return[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(x=>x.toString(16).padStart(2,'0')).join('')}catch{return btoa(unescape(encodeURIComponent(s)))}};
-const j=async u=>{const r=await fetch(u);if(!r.ok)throw 0;return r.json()};
+const j=async(u,ms=12000)=>{const c=new AbortController(),tm=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(tm)}};
 
 /* Tema */
 function theme(t){document.documentElement.dataset.t=t;LS.theme=t;$('#th').textContent=t=='dark'?'☀️':'🌙';if(U)draw()}
@@ -1209,7 +1209,7 @@ if(LS.isMem)$('#lm').textContent='Aviso: o navegador bloqueou o armazenamento. A
 $('#out').onclick=()=>{LS.removeItem('sess');SS.removeItem('sess');location.reload()};
 
 function start(u){U=u;D=JSON.parse(LS.getItem('inv_'+u)||'{"assets":[],"events":[],"snaps":{},"token":"","divs":[]}');
- D.divs=D.divs||[];D.pur=D.pur||[];D.cats=D.cats||[];D.sal=D.sal||{};D.jur=D.jur||{};D.rex=D.rex||{};D.ir=D.ir||[];$('#login').style.display='none';$('#app').style.display='block';try{draw()}catch(e){console.error(e)}try{ytTick();rdTick()}catch(e){}refresh();setInterval(refresh,60000);syncNow()}
+ D.divs=D.divs||[];D.pur=D.pur||[];D.cats=D.cats||[];D.sal=D.sal||{};D.jur=D.jur||{};D.rex=D.rex||{};D.ir=D.ir||[];$('#login').style.display='none';$('#app').style.display='block';try{draw()}catch(e){console.error(e)}try{rdTick()}catch(e){}refresh();setInterval(refresh,60000);syncNow()}
 
 
 /* Navegação */
@@ -1231,7 +1231,7 @@ async function refresh(){$('#st').textContent='Atualizando…';
  run.push(loadDiv());
  await Promise.allSettled(run);
  const t=D.assets.reduce((s,a)=>s+val(a),0);if(D.assets.length){D.snaps[new Date().toISOString().slice(0,10)]=t;save(1)}
- $('#st').textContent='Atualizado '+new Date().toLocaleTimeString('pt-BR');draw()}
+ $('#st').textContent='Atualizado '+new Date().toLocaleTimeString('pt-BR');try{draw()}catch(e){console.error(e)}}
 
 /* Desenho */
 function draw(){
@@ -1245,8 +1245,9 @@ function draw(){
  mk('c1','doughnut',{labels:Object.keys(g),datasets:[{data:Object.values(g),backgroundColor:['#5b5bf0','#8b5cf6','#12b76a','#f79009','#06b6d4','#ec4899','#84cc16','#64748b'],borderWidth:0}]},{cutout:'65%',plugins:{legend:{position:'bottom'}}});
  const sn=Object.entries(D.snaps).sort();
  mk('c2','line',{labels:sn.map(x=>x[0].split('-').reverse().join('/')),datasets:[{label:'Patrimônio',data:sn.map(x=>x[1]),borderColor:'#5b5bf0',backgroundColor:'#5b5bf022',fill:true,tension:.35}]},{plugins:{legend:{position:'bottom'}}});
- cal();fillHs();divs();cmp();tape();rank();side();gastos();irRender();corret();ytTick();rdTick();alertas()}
-function mk(id,type,data,opt){ch[id]&&ch[id].destroy();const hv=HV&&id!='c3'&&id!='c5';let o={maintainAspectRatio:false,...opt};
+ [cal,fillHs,divs,cmp,tape,rank,side,gastos,corret,rdTick,alertas].forEach(f=>{try{f()}catch(e){console.error(f.name,e)}})}
+function mk(id,type,data,opt){ch[id]&&ch[id].destroy();const cv=$('#'+id),par=cv&&cv.parentElement;let em=par&&par.querySelector('.chempty');const tot=(data.datasets||[]).reduce((s,d)=>s+(d.data||[]).filter(v=>v!=null&&v!==0).length,0);
+ if(par){if(!tot){if(!em){em=document.createElement('p');em.className='chempty';em.style.cssText='color:var(--mut);text-align:center;padding:36px 10px;font-size:.9rem';par.append(em)}em.textContent='Sem dados ainda. Cadastre para ver o gráfico.';cv.style.display='none'}else{if(em)em.remove();cv.style.display=''}}const hv=HV&&id!='c3'&&id!='c5';let o={maintainAspectRatio:false,...opt};
  if(hv){o.plugins={...(opt&&opt.plugins),tooltip:{enabled:false}};if(type!='doughnut')o.scales={...(opt&&opt.scales),y:{...((opt&&opt.scales&&opt.scales.y)||{}),ticks:{display:false}}}}
  ch[id]=new Chart($('#'+id),{type,data,options:o})}
 
@@ -1330,7 +1331,7 @@ $('#ks').onclick=()=>{D.token=$('#tk').value.trim();save();$('#dk').close();refr
 let tapeSig='';
 const tsym=a=>a.cat=='Criptomoedas'?'BINANCE:'+a.name.toUpperCase()+'BRL':a.cat=='Moedas'?'FX_IDC:'+a.name.toUpperCase()+'BRL':['Ações','Fundos Imobiliários','ETFs'].includes(a.cat)?'BMFBOVESPA:'+a.name.toUpperCase():null;
 
-async function taxas(){try{const g=async s=>(await(await fetch('https://api.bcb.gov.br/dados/serie/bcdata.sgs.'+s+'/dados/ultimos/1?formato=json')).json())[0].valor.replace('.',',');
+async function taxas(){try{const g=async s=>(await j('https://api.bcb.gov.br/dados/serie/bcdata.sgs.'+s+'/dados/ultimos/1?formato=json'))[0].valor.replace('.',',');
  $('#txselic').textContent=await g(432)+'% a.a.';$('#txcdi').textContent=await g(4389)+'% a.a.';$('#txipca').textContent=await g(13522)+'%';}catch(e){}}
 taxas();
 function tape(){const L=[];D.assets.forEach(a=>{const t=tsym(a);if(t&&!L.includes(t))L.push(t)});
@@ -1840,7 +1841,7 @@ const RDT_=[['acoes','Ações'],['fiis','FIIs'],['moedas','Moedas'],['cripto','C
 const DICAS=['Reserva de emergência primeiro: 3 a 6 meses de gastos em renda fixa com liquidez diária, antes de arriscar em ações.','Diversifique: não coloque tudo em um único ativo, setor ou tipo de investimento.','Aportes mensais, mesmo pequenos, valem mais do que tentar acertar o melhor dia para comprar.','Desconfie de ganho fácil ou garantido: retorno alto sempre vem com risco alto.','Só invista no que você entende. Se não consegue explicar como o ativo gera dinheiro, espere.','Taxas e imposto comem rentabilidade: compare sempre o retorno líquido, não o bruto.','Ação barata nem sempre é boa: pergunte por que está barata (dívida, queda de lucro, setor em crise).','Quando uma ação paga dividendos, o preço dela cai um pouco: dividendo não é dinheiro "de graça".','FIIs pagam renda mensal, mas os proventos variam: olhe vacância, qualidade dos inquilinos e o P/VP.','Defina objetivo e prazo para cada dinheiro: quanto menor o prazo, menos risco você deve correr.','Reveja a carteira 1 ou 2 vezes por ano: venda um pouco do que subiu muito e reforce o que ficou para trás.','Evite decidir no impulso das notícias: o cenário muda, a estratégia deve ser consistente.','Criptomoedas oscilam muito: limite a uma fatia pequena da carteira, como até 5%.','O FGC protege até R$ 250 mil por CPF e por instituição em CDB, LCI/LCA e poupança.','Compare sempre com o CDI: um investimento de risco precisa compensar o risco em relação à renda fixa.','Juros compostos trabalham a seu favor com o tempo: começar cedo importa mais do que começar grande.','Acompanhar é bom, olhar preço o dia todo gera ansiedade e vendas por impulso.','Anote por que comprou cada ativo: quando cair, você saberá se o motivo ainda vale.','Antes de depositar, confira se a corretora é autorizada pelo Banco Central ou pela CVM.','Prejuízo em venda de ações pode ser compensado no imposto de renda: guarde o histórico das operações.'];
 let RDK=LS.rdT||'acoes',RC={},rdInit=0;
 const rdM=k=>{const t=(M[k]||{}).t;return t?parseFloat(String(t).replace(',','.')):NaN};
-async function rdTxt(u){for(const px of PXS){try{const r=await fetch(px(u));if(r.ok){const t=await r.text();if(t.length>500)return t}}catch{}}throw new Error('fonte indisponível')}
+async function rdTxt(u){for(const px of PXS){const c=new AbortController(),tm=setTimeout(()=>c.abort(),10000);try{const r=await fetch(px(u),{signal:c.signal});if(r.ok){const t=await r.text();if(t.length>500)return t}}catch{}finally{clearTimeout(tm)}}throw new Error('fonte indisponível')}
 function rdTbl(html){const d=new DOMParser().parseFromString(html,'text/html'),t=[...d.querySelectorAll('table')].find(x=>/papel/i.test(x.textContent.slice(0,300)));if(!t)throw new Error('tabela não encontrada');
  const H=[...t.querySelectorAll('thead th')].map(x=>rdNk(x.textContent)),rows=[...t.querySelectorAll('tbody tr')].map(r=>Object.fromEntries([...r.cells].map((c,i)=>[H[i],c.textContent.trim()])));return rows}
 const rdOk=t=>/^[A-Z]{4}\d{1,2}$/.test(t||'');
@@ -1964,7 +1965,7 @@ let dockTab,bnSync;
  $$('nav button').forEach(b=>b.addEventListener('click',()=>{document.body.classList.remove('dock');requestAnimationFrame(()=>{bnSync();pgUpd()});scrollTo({top:0})}));
  requestAnimationFrame(()=>{moveInd();bnSync();pgUpd()});
 })();
-function layTick(){const n=(U||'?'),a=$('#unm');if(a){a.textContent=n;$('#uav').textContent=n.charAt(0).toUpperCase()}$('#dcta').style.display=D.assets.length?'none':'block';pgUpd();bnSync();moveInd()}
+function layTick(){const n=(U||'?'),a=$('#unm');if(a){a.textContent=n.includes('@')?n.split('@')[0]:n;$('#uav').textContent=n.charAt(0).toUpperCase()}$('#dcta').style.display=D.assets.length?'none':'block';pgUpd();bnSync();moveInd()}
 {const _d=draw;draw=function(){_d();try{layTick()}catch(e){}}}
 /* Entrada automática (mantido conectado): por último, depois de tudo definido */
 {const s0=LS.sess||SS.sess;if(s0&&users()[s0])start(s0)}
