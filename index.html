@@ -1042,6 +1042,36 @@ body.in-app #login{display:none!important}body.in-app #app{display:block!importa
 #login .card{margin:auto}
 #login .sitefoot{margin-top:auto;padding:10px 8px 4px;border-top:0;font-size:.72rem;line-height:1.45}
 #login .sitefoot nav{margin:2px 0}
+
+/* Barra de rolagem (2026-12-22): fina, discreta, sem dupla nem horizontal */
+html{scroll-behavior:smooth;scrollbar-gutter:stable}
+html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
+body::before{inset:0}
+*{scrollbar-width:thin;scrollbar-color:var(--bd2) transparent}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--bd2);border:2px solid transparent;background-clip:padding-box;border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb,var(--pri) 45%,var(--bd2));border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-corner{background:transparent}
+/* Sidebar fixa: rola so se o conteudo nao couber, barra quase invisivel */
+@media(min-width:1100px){
+  body.in-app #app header{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none}
+  body.in-app #app header::-webkit-scrollbar{width:0;height:0}
+}
+/* Painel direito fixo em telas largas: rolagem propria discreta, sem barra dupla aparente */
+@media(min-width:1500px){
+  #ar{overscroll-behavior:contain;scrollbar-width:none;padding-right:2px}
+  #ar::-webkit-scrollbar{width:0;height:0}
+}
+/* Faixa de indicadores: rola de lado sem mostrar barra */
+.bar{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.bar::-webkit-scrollbar{display:none}
+/* Tabelas e dialogos: rolagem contida, nao arrasta a pagina */
+.tw{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+dialog{overscroll-behavior:contain}
+#wrap,#wrap main,#ar{min-width:0}
+img,canvas,svg,table{max-width:100%}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
 
 <section id="login"><div class="card">
