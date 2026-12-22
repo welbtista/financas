@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-t="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#060f24"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png">
-<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Kofre"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="format-detection" content="telephone=no">
-<title>Kofre</title>
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Investimentos"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="format-detection" content="telephone=no">
+<title>Meus Investimentos</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap" rel="stylesheet"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
 /* ============================================================
-   KOFRE · Design System v3
+   MEUS INVESTIMENTOS · Design System v3
    ============================================================ */
 
 /* ---------- Tokens / Tema ---------- */
@@ -1019,12 +1019,12 @@ html,body{overscroll-behavior-y:none}
 </style></head><body>
 
 <section id="login"><div class="card">
-<div class="logo">💼 Kofre</div><small style="color:var(--mut)">Acompanhe sua carteira em tempo real</small>
+<div class="logo">💼 Meus Investimentos</div><small style="color:var(--mut)">Acompanhe sua carteira em tempo real</small>
 <div class="tabs"><button class="on" id="tl">Entrar</button><button id="tr">Criar conta</button></div>
 <label>Usuário</label><input id="lu" autocomplete="username"><label>Senha</label><input id="lp" type="password" autocomplete="current-password">
 <label class="chk" style="margin:10px 0 0"><input type="checkbox" id="sp"> Mostrar senha</label>
 <label class="chk"><input type="checkbox" id="lk" checked> Manter conectado</label>
-<button class="btn" id="lb" style="width:100%">Entrar</button><p id="lm" class="dn" style="margin-top:12px;font-size:.85rem"></p>
+<button class="btn" id="lb" style="width:100%">Entrar</button><p style="margin-top:10px;text-align:center"><a href="#" id="lf" style="color:var(--pri);font-size:.85rem">Esqueci minha senha</a></p><p id="lm" class="dn" style="margin-top:12px;font-size:.85rem"></p>
 </div></section>
 
 <div id="app">
@@ -1046,8 +1046,7 @@ html,body{overscroll-behavior-y:none}
 <div id="tape" style="margin-bottom:16px;border-radius:14px;overflow:hidden;border:1px solid var(--bd);background:var(--card);min-height:78px"></div>
 <div class="bar" id="macro"></div>
 
-<div class="sec" id="dash"><div id="onb" style="display:none;background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff;border-radius:16px;padding:18px 20px;margin-bottom:16px"><b>Bem-vindo ao Kofre 👋</b><p style="margin:6px 0">Comece em 1 minuto: 1) cadastre um ativo em Carteira ou importe a posição da corretora; 2) lance o salário e as contas em Gastos; 3) pronto, o painel se monta sozinho.</p></div>
-
+<div class="sec" id="dash">
 <div class="grid k4"><div class="card kpi"><small>Patrimônio total <button class="eye" title="Ocultar valores">👁</button></small><h2 id="k1">-</h2></div><div class="card kpi"><small>Total investido</small><h2 id="k2">-</h2></div><div class="card kpi"><small>Resultado</small><h2 id="k3">-</h2></div><div class="card kpi"><small>Rentabilidade</small><h2 id="k4">-</h2></div><div class="card kpi"><small>Proventos recebidos</small><h2 id="k5" class="up">-</h2></div></div>
 <div class="grid k2"><div class="card"><h3>Alocação</h3><div class="ch"><canvas id="c1"></canvas></div></div><div class="card"><h3>Evolução do patrimônio</h3><div class="ch"><canvas id="c2"></canvas></div></div></div>
 <div class="card" style="margin-top:16px"><h3>Rentabilidade vs CDI (mesmo período de cada ativo)</h3><div class="ch"><canvas id="c5"></canvas></div><p id="cdin" style="margin-top:10px;font-size:.9rem;color:var(--mut)"></p></div>
@@ -1203,6 +1202,7 @@ $('#lb').onclick=async()=>{try{const u=$('#lu').value.trim().toLowerCase(),p=$('
  else if(us[u]!==h)return $('#lm').textContent='Usuário ou senha incorretos.';
  ($('#lk').checked?LS:SS).sess=u;start(u)}catch(e){$('#lm').textContent='Erro: '+e.message}};
 $('#lp').onkeydown=e=>{if(e.key=='Enter')$('#lb').click()};$('#lu').onkeydown=e=>{if(e.key=='Enter')$('#lp').focus()};
+$('#lf').onclick=async e=>{e.preventDefault();const u=$('#lu').value.trim().toLowerCase();if(!u)return $('#lm').textContent='Digite seu usuário/e-mail acima e clique de novo.';const us=users();if(!us[u])return $('#lm').textContent='Usuário não encontrado neste aparelho. Use Criar conta.';const np=prompt('Nova senha para '+u+' (mín. 4 caracteres):');if(!np||np.length<4)return $('#lm').textContent='Senha não alterada.';us[u]=await hash(np);LS.users=JSON.stringify(us);$('#lm').textContent='Senha redefinida. Agora clique em Entrar.'};
 $('#sp').onchange=e=>$('#lp').type=e.target.checked?'text':'password';
 if(!Object.keys(users()).length){tab(true);$('#lm').textContent='Primeiro acesso: escolha um usuário e senha para criar sua conta.'}
 if(LS.isMem)$('#lm').textContent='Aviso: o navegador bloqueou o armazenamento. Abra o arquivo direto no Chrome/Edge para salvar contas e dados.';
@@ -1960,7 +1960,7 @@ let dockTab,bnSync;
  $$('nav button').forEach(b=>b.addEventListener('click',()=>{document.body.classList.remove('dock');requestAnimationFrame(()=>{bnSync();pgUpd()});scrollTo({top:0})}));
  requestAnimationFrame(()=>{moveInd();bnSync();pgUpd()});
 })();
-function layTick(){const n=(U||'?'),a=$('#unm');if(a){a.textContent=n;$('#uav').textContent=n.charAt(0).toUpperCase()}$('#dcta').style.display=D.assets.length?'none':'block';const _o=$('#onb');if(_o)_o.style.display=D.assets.length?'none':'block';pgUpd();bnSync();moveInd()}
+function layTick(){const n=(U||'?'),a=$('#unm');if(a){a.textContent=n;$('#uav').textContent=n.charAt(0).toUpperCase()}$('#dcta').style.display=D.assets.length?'none':'block';pgUpd();bnSync();moveInd()}
 {const _d=draw;draw=function(){_d();try{layTick()}catch(e){}}}
 /* Entrada automática (mantido conectado): por último, depois de tudo definido */
 {const s0=LS.sess||SS.sess;if(s0&&users()[s0])start(s0)}
