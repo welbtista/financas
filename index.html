@@ -1888,7 +1888,7 @@ let dockTab,bnSync;
  /* painel único à direita, em abas */
  const cN=$('#nw').closest('.card'),cE=$('#ev').closest('.card'),cK=$('#rk').closest('.card');
  $('#rd').dataset.tab='radar';$('#mc').dataset.tab='mercado';cN.dataset.tab=cE.dataset.tab='noticias'; ar.append(cN,cE);$('#al').remove();
- const dt=document.createElement('div');dt.id='dtabs';dt.innerHTML=[['radar','Radar','bulb'],['mercado','Mercado','candle'],['noticias','Notícias','news']].map(([k,l,i])=>`<button data-k="${k}">${ic(i)}<span>${l}</span></button>`).join('');
+ const dt=document.createElement('div');dt.id='dtabs';dt.style.display='none';document.body.classList.remove('dock');dt.innerHTML=[['radar','Radar','bulb'],['mercado','Mercado','candle'],['noticias','Notícias','news']].map(([k,l,i])=>`<button data-k="${k}">${ic(i)}<span>${l}</span></button>`).join('');
  const hb=ar.querySelector('.hb');hb.textContent='✕';hb.title='Ocultar painel';dt.append(hb);ar.prepend(dt);
  dockTab=(k,b)=>{LS.dockTab=k;ar.dataset.tab=k;$$('#dtabs button[data-k]').forEach(x=>x.classList.toggle('on',x.dataset.k==k));if(b!==false){if(k=='noticias'){tv('nw','timeline',{feedMode:'market',market:'stock',displayMode:'regular'},560);tv('ev','events',{importanceFilter:'-1,0,1',countryFilter:'br,us,eu,cn,gb,jp'},560)}else if(k=='mercado')moBuild()}};
  dt.onclick=e=>{const b=e.target.closest('button[data-k]');if(b)dockTab(b.dataset.k)};dockTab(['radar','mercado','noticias'].includes(LS.dockTab)?LS.dockTab:'radar',false);
