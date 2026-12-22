@@ -1043,7 +1043,7 @@ html,body{overscroll-behavior-y:none}
 <p id="ytnt" style="color:var(--mut);font-size:.75rem;margin-top:10px"></p></div></aside>
 <main>
 <div id="abar" class="card" style="display:none;margin-bottom:16px;border-color:var(--pri)"></div>
-<div id="tape" style="margin-bottom:16px;border-radius:14px;overflow:hidden;border:1px solid var(--bd);background:var(--card);min-height:78px"></div>
+<div id="taxas" style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:8px;padding:10px 14px;border-radius:14px;border:1px solid var(--bd);background:var(--card);font-size:.9rem"><span>SELIC <b id="txselic">…</b></span><span>IPCA 12m <b id="txipca">…</b></span><span>CDI <b id="txcdi">…</b></span><span style="color:var(--mut)">IBOV, EWZ, dólar e euro no letreiro abaixo</span></div><div id="tape" style="margin-bottom:16px;border-radius:14px;overflow:hidden;border:1px solid var(--bd);background:var(--card);min-height:78px"></div>
 <div class="bar" id="macro"></div>
 
 <div class="sec" id="dash">
@@ -1329,6 +1329,10 @@ $('#ks').onclick=()=>{D.token=$('#tk').value.trim();save();$('#dk').close();refr
 /* Letreiro em tempo real (TradingView) */
 let tapeSig='';
 const tsym=a=>a.cat=='Criptomoedas'?'BINANCE:'+a.name.toUpperCase()+'BRL':a.cat=='Moedas'?'FX_IDC:'+a.name.toUpperCase()+'BRL':['Ações','Fundos Imobiliários','ETFs'].includes(a.cat)?'BMFBOVESPA:'+a.name.toUpperCase():null;
+
+async function taxas(){try{const g=async s=>(await(await fetch('https://api.bcb.gov.br/dados/serie/bcdata.sgs.'+s+'/dados/ultimos/1?formato=json')).json())[0].valor.replace('.',',');
+ $('#txselic').textContent=await g(432)+'% a.a.';$('#txcdi').textContent=await g(4389)+'% a.a.';$('#txipca').textContent=await g(13522)+'%';}catch(e){}}
+taxas();
 function tape(){const L=[];D.assets.forEach(a=>{const t=tsym(a);if(t&&!L.includes(t))L.push(t)});
  ['BMFBOVESPA:IBOV','AMEX:EWZ','FX_IDC:USDBRL','FX_IDC:EURBRL','BMFBOVESPA:WIN1!','BMFBOVESPA:WDO1!','BMFBOVESPA:ITUB4','BMFBOVESPA:BBDC4','BMFBOVESPA:BBAS3','BMFBOVESPA:PETR4','BMFBOVESPA:VALE3','BINANCE:BTCBRL'].forEach(t=>{if(!L.includes(t))L.push(t)});
  const th=document.documentElement.dataset.t,sig=L.join()+th;if(sig==tapeSig)return;tapeSig=sig;
