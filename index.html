@@ -174,20 +174,20 @@ header .logo .ic{
     -webkit-background-clip:text; background-clip:text; color:transparent}
 
 /* Nav horizontal (fallback) */
-nav{
+#app header nav{
   display:flex; gap:2px; flex:0 1 auto; margin-right:auto; padding:4px;
   border-radius:14px; background:var(--bg2); border:1px solid var(--bd); position:relative;
 }
-nav button{
+#app header nav button{
   position:relative; z-index:1; display:inline-flex; align-items:center; gap:8px;
   border:0; background:none; padding:8px 14px; border-radius:10px; cursor:pointer;
   color:var(--mut); font-weight:600; font-size:.88rem; transition:color .25s, transform .2s;
 }
-nav button:hover{color:var(--tx)}
-nav button.on{background:transparent; color:#fff}
-nav button .ic{width:18px; height:18px; transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
-nav button:hover .ic, nav button.on .ic{transform:translateY(-1px) scale(1.1)}
-nav .ind{
+#app header nav button:hover{color:var(--tx)}
+#app header nav button.on{background:transparent; color:#fff}
+#app header nav button .ic{width:18px; height:18px; transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+#app header nav button:hover .ic, #app header nav button.on .ic{transform:translateY(-1px) scale(1.1)}
+#app header nav .ind{
   position:absolute; left:0; top:4px; bottom:4px; width:0; border-radius:10px;
   background:linear-gradient(135deg,var(--pri),var(--pri2));
   box-shadow:0 4px 14px -4px var(--glow);
@@ -205,14 +205,14 @@ nav .ind{
   }
   header .logo{margin:0 0 4px !important; padding:0 4px; font-size:1.24rem !important}
   header .logo .lt{display:inline !important}
-  nav{
+  #app header nav{
     display:flex !important; flex-direction:column !important;
     flex:1 1 auto !important; margin:0 !important; padding:6px !important;
     gap:2px !important; overflow:visible !important; border-radius:16px !important;
     background:transparent !important; border:0 !important;
   }
-  nav button{width:100%; justify-content:flex-start !important; padding:10px 14px !important; font-size:.9rem !important}
-  nav button:not(.on)>span:last-child{display:inline !important}
+  #app header nav button{width:100%; justify-content:flex-start !important; padding:10px 14px !important; font-size:.9rem !important}
+  #app header nav button:not(.on)>span:last-child{display:inline !important}
   .sbtools .btn{width:100%; min-width:0 !important; padding:0 !important}
   #out{width:100% !important; justify-content:flex-start !important; padding:0 14px !important; height:42px !important}
   #out>span:last-child{display:inline !important}
@@ -575,7 +575,7 @@ dialog::backdrop{
 
 /* ---------- Responsivo ---------- */
 @media (max-width:1099px){
-  nav{display:none !important}
+  #app header nav{display:none !important}
   .ng, .uchip{display:none}
   header{
     position:sticky !important; top:0;
@@ -810,10 +810,10 @@ header .logo .ic{background:linear-gradient(145deg,#f0cb6a,#b9852a); color:#2b1d
 
 /* Menu lateral: marcador em latão, sem pílula de gradiente */
 header{border-color:var(--bd)}
-nav button{font-weight:600; color:var(--mut)}
-nav button.on{color:var(--tx)}
-nav button.on .ic{color:var(--gold)}
-nav .ind{background:color-mix(in srgb,var(--pri) 13%,transparent); box-shadow:inset 3px 0 0 var(--gold); border-radius:9px}
+#app header nav button{font-weight:600; color:var(--mut)}
+#app header nav button.on{color:var(--tx)}
+#app header nav button.on .ic{color:var(--gold)}
+#app header nav .ind{background:color-mix(in srgb,var(--pri) 13%,transparent); box-shadow:inset 3px 0 0 var(--gold); border-radius:9px}
 
 /* Botões e chips: cor sólida, sem brilho */
 .btn{background:var(--pri); box-shadow:none; border-radius:var(--r-sm)}
@@ -1034,7 +1034,10 @@ html,body{overflow-x:hidden;max-width:100%}
 @media(max-width:1099px){#app .sitefoot{padding-bottom:104px}}
 
 /* Login desktop limpo: app escondido ate entrar */
-body:not(.in-app)>*:not(#login){display:none!important}body:not(.in-app) #app,body:not(.in-app) header,body:not(.in-app) nav{display:none!important}
+body:not(.in-app)>*:not(#login){display:none!important}body:not(.in-app) #app{display:none!important}
+body.in-app #login{display:none!important}body.in-app #app{display:block!important}
+@media(min-width:1100px){body.in-app #app header{display:flex!important}body.in-app #app header nav{display:flex!important;flex-direction:column!important}}
+#gbudl .pl{padding:12px 0;border-bottom:1px solid var(--bd)}#gbudl .pl:last-child{border-bottom:0;padding-bottom:2px}#gbudl .pl+.pl{margin-top:0}
 #login{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px 12px}
 #login .card{margin:auto}
 #login .sitefoot{margin-top:auto;padding:10px 8px 4px;border-top:0;font-size:.72rem;line-height:1.45}
@@ -1052,7 +1055,7 @@ body:not(.in-app)>*:not(#login){display:none!important}body:not(.in-app) #app,bo
 
 <div id="app">
 <header><div class="logo">💼<span class="lt"> Kofre</span></div>
-<nav><button data-s="gas" class="on">💧 Gastos</button><button data-s="dash">Investimentos</button><button data-s="cart">Carteira</button><button data-s="brk">Corretoras</button><button data-s="cal">Calendário</button></nav>
+<nav><button data-s="gas">💧 Gastos</button><button data-s="dash" class="on">Investimentos</button><button data-s="cart">Carteira</button><button data-s="brk">Corretoras</button><button data-s="cal">Calendário</button></nav>
 <span id="st" style="color:var(--mut);font-size:.8rem"></span>
 <button class="btn g" id="rf">⟳</button><button class="btn g on" id="tgl" title="Mostrar/ocultar notícias e calendário econômico">📰</button><button class="btn g on" id="tgr" title="Mostrar/ocultar ranking e gráficos">🏆</button><button class="btn g" id="hvb" title="Ocultar valores">👁</button><button class="btn g" id="cld" title="Sincronização">☁</button><button class="btn g" id="bell" title="Avisos">🔔<span id="bn"></span></button><button class="btn g" id="th">🌙</button><button class="btn g" id="cfg">⚙</button><button class="btn g" id="ex" title="Exportar carteira para Excel">⬇<span class="hx"> Excel</span></button><button class="btn g" id="out">Sair</button></header>
 <button class="btn g rv" id="rvl" data-p="l" title="Mostrar notícias e calendário" style="display:none;left:0">📰 ›</button><button class="btn g rv" id="rvr" data-p="r" title="Mostrar ranking e gráficos" style="display:none;right:0">‹ 🏆</button>
@@ -1064,7 +1067,7 @@ body:not(.in-app)>*:not(#login){display:none!important}body:not(.in-app) #app,bo
 <div id="tape" style="margin-bottom:16px;border-radius:14px;overflow:hidden;border:1px solid var(--bd);background:var(--card);min-height:78px"></div>
 <div class="bar" id="macro"></div>
 
-<div class="sec" id="dash">
+<div class="sec on" id="dash">
 <div class="grid k4"><div class="card kpi"><small>Patrimônio total <button class="eye" title="Ocultar valores">👁</button></small><h2 id="k1">-</h2></div><div class="card kpi"><small>Total investido</small><h2 id="k2">-</h2></div><div class="card kpi"><small>Resultado</small><h2 id="k3">-</h2></div><div class="card kpi"><small>Rentabilidade</small><h2 id="k4">-</h2></div><div class="card kpi"><small>Proventos recebidos</small><h2 id="k5" class="up">-</h2></div></div>
 <div class="grid k2"><div class="card"><h3>Alocação</h3><div class="ch"><canvas id="c1"></canvas></div></div><div class="card"><h3>Evolução do patrimônio</h3><div class="ch"><canvas id="c2"></canvas></div></div></div>
 <div class="card" style="margin-top:16px"><h3>Rentabilidade vs CDI (mesmo período de cada ativo)</h3><div class="ch"><canvas id="c5"></canvas></div><p id="cdin" style="margin-top:10px;font-size:.9rem;color:var(--mut)"></p></div>
@@ -1084,7 +1087,7 @@ body:not(.in-app)>*:not(#login){display:none!important}body:not(.in-app) #app,bo
 <div class="auto" style="margin:14px 0 0"><div><h3 style="font-size:.95rem">⏳ A fazer</h3><div id="rsp"></div></div><div><h3 style="font-size:.95rem">✔ Concluídos</h3><div id="rsd"></div></div></div></div>
 <div class="card" style="margin-top:16px"><h3>Próximos 45 dias</h3><div id="nx"></div></div></div>
 
-<div class="sec on" id="gas">
+<div class="sec" id="gas">
 <div class="card" style="margin-bottom:16px"><div class="row" style="align-items:center;flex-wrap:wrap"><button class="btn g" id="gp" style="flex:none">‹</button><h3 id="gl" style="margin:0;text-align:center;min-width:170px"></h3><button class="btn g" id="gn" style="flex:none">›</button>
 <div style="flex:none;display:flex;gap:6px"><button class="btn g gm" data-m="month">Mês</button><button class="btn g gm" data-m="year">Ano</button><button class="btn g gm" data-m="custom">Período</button></div></div>
 <div class="row" id="gcr" style="display:none;margin-top:8px"><div><label>De</label><input type="date" id="gs"></div><div><label>Até</label><input type="date" id="ge"></div></div>
@@ -1120,7 +1123,6 @@ body:not(.in-app)>*:not(#login){display:none!important}body:not(.in-app) #app,bo
 <div class="card" id="rd"><h3>💡 Radar do investidor</h3>
 <div class="rdtip"><b>Dica do dia</b><span id="rdtip"></span></div>
 <div id="rdt"></div><div id="rdb"></div>
-<div class="row" style="align-items:center;margin-top:10px"><button class="btn g" id="rdu" style="flex:none;font-size:.78rem;padding:6px 12px">Atualizar</button></div>
 <details class="rdg"><summary>Entenda os indicadores</summary>
 <p><b>P/L</b> — quantos anos de lucro a empresa leva para "pagar" o preço da ação. Quanto menor, mais barata (se o lucro for estável).</p>
 <p><b>P/VP</b> — preço dividido pelo patrimônio. Abaixo de 1, você paga menos do que a empresa (ou o fundo) vale nos livros.</p>
@@ -1272,12 +1274,12 @@ $('#out').onclick=async()=>{try{if(cloudDirty)await cloudPush();if(ASESS)await a
 function start(u,data){U=u;D=u=='demo'?exampleData():(data||JSON.parse(LS.getItem('inv_'+u)||'null')||emptyData());
  D.assets=D.assets||[];D.events=D.events||[];D.snaps=D.snaps||{};D.divs=D.divs||[];D.pur=D.pur||[];D.cats=D.cats||[];D.sal=D.sal||{};D.jur=D.jur||{};D.rex=D.rex||{};
  if(u!='demo')LS.setItem('inv_'+u,JSON.stringify(D));
- document.body.classList.add('in-app');$('#login').style.display='none';$('#app').style.display='block';try{draw()}catch(e){console.error(e)}try{rdTick()}catch(e){}try{if(typeof dockTab=='function')dockTab(LS.dockTab||'radar')}catch(e){}refresh();setInterval(refresh,60000)}
+ document.body.classList.add('in-app');$('#login').style.display='none';$('#app').style.display='block';$$('#app header nav button').forEach(x=>x.classList.toggle('on',x.dataset.s=='dash'));$$('.sec').forEach(s=>s.classList.toggle('on',s.id=='dash'));document.body.classList.remove('dock');try{draw()}catch(e){console.error(e)}try{rdTick()}catch(e){}try{if(typeof dockTab=='function')dockTab(LS.dockTab||'radar')}catch(e){}refresh();setInterval(refresh,60000)}
 
 
 /* Navegação */
-$$('nav button').forEach(b=>b.onclick=()=>{$$('nav button').forEach(x=>x.classList.toggle('on',x==b));$$('.sec').forEach(s=>s.classList.toggle('on',s.id==b.dataset.s));draw()});
-$('#rf').onclick=refresh;$$('nav button').forEach(b=>b.addEventListener('click',()=>{const n=b.parentElement;n.scrollTo({left:b.offsetLeft-n.clientWidth/2+b.clientWidth/2,behavior:'smooth'})}));
+$$('#app header nav button').forEach(b=>b.onclick=()=>{$$('#app header nav button').forEach(x=>x.classList.toggle('on',x==b));$$('.sec').forEach(s=>s.classList.toggle('on',s.id==b.dataset.s));draw()});
+$('#rf').onclick=refresh;$$('#app header nav button').forEach(b=>b.addEventListener('click',()=>{const n=b.parentElement;n.scrollTo({left:b.offsetLeft-n.clientWidth/2+b.clientWidth/2,behavior:'smooth'})}));
 
 /* Dados de mercado */
 async function refresh(){$('#st').textContent='Atualizando…';
@@ -1548,7 +1550,7 @@ function bkCheck(){const ex=$('#exbar'),bk=$('#bkbar');if(!ex||!bk||!D)return;
  else bk.style.display='none'}
 function budRender(){const el=$('#gbudl');if(!el)return;D.budgets=D.budgets||{};const bc=bycat(gp());
  el.innerHTML=cats().map(c=>{const spent=bc[c.id]||0,lim=+D.budgets[c.id]||0,u=lim?spent/lim:0,lv=lim?(u>1?'bad':u>=.8?'warn':'ok'):'';
-  return `<div class="pl ${lv}"><div class="plh"><span>${esc(c.icon)} <b>${esc(c.label)}</b></span><span class="plv">${fmt(spent)}${lim?' <small>de '+fmt(lim)+'</small>':''}</span></div>${lim?`<div class="plb"><i style="width:${Math.min(100,u*100)}%"></i></div><div class="pls"><span>${Math.round(u*100)}% do teto</span><span>${u>1?'🚨 '+fmt(spent-lim)+' acima do teto':'Sobram '+fmt(lim-spent)}</span></div>`:''}<div style="margin-top:6px"><label style="font-size:.78rem">Teto mensal (R$)</label><input type="number" data-bud="${esc(c.id)}" value="${lim||''}" step="0.01" min="0" placeholder="sem teto" style="max-width:180px"></div></div>`}).join('')}
+  return `<div class="pl ${lv}"><div class="plh"><span>${esc(c.icon)} <b>${esc(c.label)}</b></span><span class="plv">${fmt(spent)}${lim?' <small>de '+fmt(lim)+'</small>':' <small>sem teto</small>'}</span></div><div class="plb"><i style="width:${lim?Math.min(100,u*100):0}%"></i></div><div class="pls"><span>${lim?Math.round(u*100)+'% do teto':'Nenhum teto definido'}</span><span>${lim?(u>1?'🚨 '+fmt(spent-lim)+' acima do teto':'Sobram '+fmt(lim-spent)):'Defina um teto abaixo para acompanhar'}</span></div><div style="margin-top:6px"><label style="font-size:.78rem">Teto mensal (R$)</label><input type="number" data-bud="${esc(c.id)}" value="${lim||''}" step="0.01" min="0" placeholder="sem teto" style="max-width:180px"></div></div>`}).join('')}
 $('#gbudl').onchange=e=>{const i=e.target.closest('[data-bud]');if(!i)return;D.budgets=D.budgets||{};const v=+i.value;if(v>0)D.budgets[i.dataset.bud]=v;else delete D.budgets[i.dataset.bud];save();budRender()};
 function relatorioMensal(){const y=G.m=='month'?G.y:new Date().getFullYear(),m=G.m=='month'?G.mo:new Date().getMonth(),k=mk2(y,m);
  const c=D.pur.filter(p=>p.data.slice(0,7)==k),tot=sum(c),tf=sum(c.filter(isFx)),tv=tot-tf;
@@ -1831,11 +1833,11 @@ function iconize(){const w=document.createTreeWalker(document.body,NodeFilter.SH
  while(w.nextNode())L.push(w.currentNode);
  L.forEach(n=>{const s=document.createElement('span');s.innerHTML=esc(n.nodeValue).replace(RE2,(m,k)=>ic(EM[k]));n.replaceWith(...s.childNodes)})}
 const NAVI={dash:'dash',cart:'wallet',cal:'calendar',gas:'drop',brk:'bank'};
-$$('nav button').forEach(b=>{const t=b.textContent.replace(RE2,'').trim();b.title=t;b.innerHTML=ic(NAVI[b.dataset.s])+'<span>'+esc(t)+'</span>'});
+$$('#app header nav button').forEach(b=>{const t=b.textContent.replace(RE2,'').trim();b.title=t;b.innerHTML=ic(NAVI[b.dataset.s])+'<span>'+esc(t)+'</span>'});
 $('#out').innerHTML=ic('logout')+'<span>Sair</span>';
-const ind=document.createElement('i');ind.className='ind';$('nav').prepend(ind);
-const moveInd=()=>{const a=$('nav button.on');if(!a||!a.offsetWidth)return;if(getComputedStyle($('nav')).flexDirection=='column'){ind.style.top='0';ind.style.bottom='auto';ind.style.right='auto';ind.style.left=a.offsetLeft+'px';ind.style.width=a.offsetWidth+'px';ind.style.height=a.offsetHeight+'px';ind.style.transform='translateY('+a.offsetTop+'px)'}else{ind.style.height='';ind.style.top='';ind.style.bottom='';ind.style.right='';ind.style.left='0';ind.style.width=a.offsetWidth+'px';ind.style.transform=`translateX(${a.offsetLeft}px)`}};
-$$('nav button').forEach(b=>b.addEventListener('click',()=>requestAnimationFrame(moveInd)));addEventListener('resize',moveInd);new ResizeObserver(moveInd).observe($('nav'));if(document.fonts)document.fonts.ready.then(moveInd);
+const ind=document.createElement('i');ind.className='ind';$('#app header nav').prepend(ind);
+const moveInd=()=>{const a=$('#app header nav button.on');if(!a||!a.offsetWidth)return;if(getComputedStyle($('#app header nav')).flexDirection=='column'){ind.style.top='0';ind.style.bottom='auto';ind.style.right='auto';ind.style.left=a.offsetLeft+'px';ind.style.width=a.offsetWidth+'px';ind.style.height=a.offsetHeight+'px';ind.style.transform='translateY('+a.offsetTop+'px)'}else{ind.style.height='';ind.style.top='';ind.style.bottom='';ind.style.right='';ind.style.left='0';ind.style.width=a.offsetWidth+'px';ind.style.transform=`translateX(${a.offsetLeft}px)`}};
+$$('#app header nav button').forEach(b=>b.addEventListener('click',()=>requestAnimationFrame(moveInd)));addEventListener('resize',moveInd);new ResizeObserver(moveInd).observe($('#app header nav'));if(document.fonts)document.fonts.ready.then(moveInd);
 let itT=0;new MutationObserver(ms=>{if(!itT){itT=1;requestAnimationFrame(()=>{itT=0;iconize()})}
  ms.forEach(m=>{const e=m.target.nodeType==3?m.target.parentElement:m.target,k=e&&e.closest&&e.closest('.kpi h2');if(k&&k.textContent!=k.dataset.v){const first=k.dataset.v===undefined;k.dataset.v=k.textContent;if(!first){k.classList.remove('bump');void k.offsetWidth;k.classList.add('bump')}}})}).observe(document.body,{childList:true,characterData:true,subtree:true});
 iconize();
@@ -1927,10 +1929,10 @@ const rdHtml=r=>r.L.map(rdCard).join('')+(r.note?`<p class="rdn">${esc(r.note)}<
 function rdTabs(){$('#rdt').innerHTML=RDT_.map(([k,l])=>`<button class="chipb ${k==RDK?'on':''}" data-k="${k}">${l}</button>`).join('')}
 async function rdShow(k,force){RDK=k;LS.rdT=k;rdTabs();const b=$('#rdb');
  if(k=='cart'){b.innerHTML=rdHtml(rdCart());return}if(k=='rf'){b.innerHTML=rdHtml(rdRf());return}
- const c=RC[k];if(c&&!force&&Date.now()-c.t<18e5){b.innerHTML=rdHtml(c);$('#rdu').textContent='Atualizado às '+new Date(c.t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});return}
+ const c=RC[k];if(c&&!force&&Date.now()-c.t<18e5){b.innerHTML=rdHtml(c);return}
  b.innerHTML='<div class="rdsk"></div><div class="rdsk"></div><div class="rdsk"></div>';
- try{const r=await RDL[k]();RC[k]={...r,t:Date.now()};if(RDK==k){b.innerHTML=rdHtml(r);$('#rdu').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}}
- catch(e){if(RDK==k){let fb='';try{fb=rdHtml(rdCart())+rdHtml(rdRf())}catch(_){}b.innerHTML='<p class="rdw">Não consegui carregar os dados agora (a fonte externa pode estar fora do ar ou bloqueada). Tente de novo em instantes. Enquanto isso, o que dá para ver sem internet:</p>'+(RDEDU.has(k)?rdHtml(rdEdu(k)):'')+fb;$('#rdu').textContent='Tentar de novo'}}}
+ try{const r=await RDL[k]();RC[k]={...r,t:Date.now()};if(RDK==k){b.innerHTML=rdHtml(r);}}
+ catch(e){if(RDK==k){let fb='';try{fb=rdHtml(rdCart())+rdHtml(rdRf())}catch(_){}b.innerHTML='<p class="rdw">Não consegui carregar os dados agora (a fonte externa pode estar fora do ar ou bloqueada). Tente de novo em instantes. Enquanto isso, o que dá para ver sem internet:</p>'+(RDEDU.has(k)?rdHtml(rdEdu(k)):'')+fb}}}
 const RDEDU=new Set(['acoes','fiis']);
 function rdChart(sym){if(typeof dockTab=='function')dockTab('mercado');const c=$('#mc'),bar=c.querySelector('.fold-bar');if(c.classList.contains('folded')&&bar)bar.click();
  if(sym.startsWith('FII:')){LS.mfi='1';mcSet();fiiGo(sym.slice(4))}
@@ -1938,16 +1940,15 @@ function rdChart(sym){if(typeof dockTab=='function')dockTab('mercado');const c=$
  c.scrollIntoView({behavior:'smooth',block:'nearest'})}
 $('#rdt').onclick=e=>{const b=e.target.closest('button');if(b)rdShow(b.dataset.k)};
 $('#rdb').onclick=e=>{const b=e.target.closest('.rdgo');if(b)rdChart(b.dataset.g)};
-$('#rdu').onclick=()=>rdShow(RDK,true);
 $('#rdtip').textContent=DICAS[Math.floor(Date.now()/864e5)%DICAS.length];
 function rdTick(){if(!rdInit){rdInit=1;rdShow(RDK)}else if(RDK=='cart'||RDK=='rf')rdShow(RDK)}
 /* ===== Layout v2 ===== */
 IC.menu='<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>';
 const PG={dash:['Visão geral',()=>'Olá'+(U&&!U.includes('@')?', '+U.replace(/^./,c=>c.toUpperCase()):'')+' · '+new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})],cart:['Carteira','Seus ativos e proventos em um só lugar'],cal:['Agenda','Eventos, feriados, dividendos e o que falta fazer'],gas:['Gastos','Controle do dia a dia e das contas fixas'],brk:['Corretoras','Atalhos e importação da sua posição']};
-const pgUpd=()=>{const a=$('nav button.on'),p=PG[a?a.dataset.s:'dash'];if(!p)return;$('#pgt').textContent=p[0];$('#pgs').textContent=typeof p[1]=='function'?p[1]():p[1]};
+const pgUpd=()=>{const a=$('#app header nav button.on'),p=PG[a?a.dataset.s:'dash'];if(!p)return;$('#pgt').textContent=p[0];$('#pgs').textContent=typeof p[1]=='function'?p[1]():p[1]};
 let dockTab,bnSync;
 (function(){
- const nav=$('nav'),hd=$('header'),main=$('main'),ar=$('#ar'),by={};$$('nav button').forEach(b=>by[b.dataset.s]=b);
+ const nav=$('#app header nav'),hd=$('header'),main=$('main'),ar=$('#ar'),by={};$$('#app header nav button').forEach(b=>by[b.dataset.s]=b);
  [['Investimentos',['dash','cart','brk']],['Finanças pessoais',['gas']],['Agenda',['cal']]].forEach(([t,ks])=>{const l=document.createElement('span');l.className='ng';l.textContent=t;nav.append(l);ks.forEach(k=>{if(by[k])nav.append(by[k])})});
  by.dash.querySelector('span:last-child').textContent='Visão geral';by.cal.querySelector('span:last-child').textContent='Agenda';
  /* ferramentas e usuário no rodapé do menu */
@@ -1972,10 +1973,10 @@ let dockTab,bnSync;
  const bn=document.createElement('div');bn.id='bnav';bn.innerHTML=[['dash','Início','dash'],['cart','Carteira','wallet'],['gas','Gastos','drop'],['cal','Agenda','calendar'],['more','Mais','menu']].map(([k,l,i])=>`<button data-k="${k}">${ic(i)}<span>${l}</span></button>`).join('');$('#app').append(bn);
  const go=k=>{document.body.classList.remove('dock');by[k].click()},sh=document.createElement('dialog');sh.id='msheet';
  sh.innerHTML='<h3>Mais opções</h3><div class="msg">'+[['brk','Corretoras','bank'],['dock','Radar e notícias','bulb'],['ex','Exportar carteira','down']].map(([k,l,i])=>`<button data-k="${k}">${ic(i)}<span>${l}</span></button>`).join('')+'</div>';document.body.append(sh);
- bnSync=()=>{const a=$('nav button.on'),k=a?a.dataset.s:'dash',act=document.body.classList.contains('dock')?'more':['dash','cart','gas','cal'].includes(k)?k:'more';$$('#bnav button').forEach(b=>b.classList.toggle('on',b.dataset.k==act))};
+ bnSync=()=>{const a=$('#app header nav button.on'),k=a?a.dataset.s:'dash',act=document.body.classList.contains('dock')?'more':['dash','cart','gas','cal'].includes(k)?k:'more';$$('#bnav button').forEach(b=>b.classList.toggle('on',b.dataset.k==act))};
  bn.onclick=e=>{const b=e.target.closest('button');if(!b)return;b.dataset.k=='more'?sh.showModal():go(b.dataset.k)};
  sh.onclick=e=>{const b=e.target.closest('button');if(!b){if(e.target==sh)sh.close();return}sh.close();const k=b.dataset.k;if(k=='dock'){LS.panR='1';pan();document.body.classList.add('dock');dockTab(LS.dockTab||'radar');bnSync();scrollTo(0,0)}else if(k=='ex')$('#ex').click();else go(k)};
- $$('nav button').forEach(b=>b.addEventListener('click',()=>{document.body.classList.remove('dock');requestAnimationFrame(()=>{bnSync();pgUpd()});scrollTo({top:0})}));
+ $$('#app header nav button').forEach(b=>b.addEventListener('click',()=>{document.body.classList.remove('dock');requestAnimationFrame(()=>{bnSync();pgUpd()});scrollTo({top:0})}));
  requestAnimationFrame(()=>{moveInd();bnSync();pgUpd()});
 })();
 function layTick(){const n=(U||'?'),a=$('#unm');if(a){a.textContent=n.includes('@')?n.split('@')[0]:n;$('#uav').textContent=n.charAt(0).toUpperCase()}$('#dcta').style.display=D.assets.length?'none':'block';pgUpd();bnSync();moveInd()}
