@@ -1020,6 +1020,18 @@ html,body{overflow-x:hidden;max-width:100%}
 #login #ldemo{background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe}
 #login #lf{color:#4f46e5}
 @media(max-width:480px){#login .card{padding:24px 20px}}
+
+/* Rodapé padrão do site */
+.sitefoot{box-sizing:border-box;width:100%;max-width:100%;padding:18px 16px 22px;border-top:1px solid var(--bd);color:var(--mut);font-size:.8rem;line-height:1.6;text-align:center}
+.sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:4px 0}
+.sitefoot a{color:var(--pri);text-decoration:none;overflow-wrap:anywhere}
+.sitefoot a:hover{text-decoration:underline}
+.sitefoot p{margin:2px auto;max-width:640px}
+#login{grid-template-rows:1fr auto}
+#login .card{align-self:center;justify-self:center}
+#login .sitefoot{color:#475569;border-top-color:#e2e8f0;margin-top:16px;padding-bottom:6px}
+#login .sitefoot a{color:#4f46e5}
+@media(max-width:1099px){#app .sitefoot{padding-bottom:104px}}
 </style></head><body>
 
 <section id="login"><div class="card">
@@ -1029,7 +1041,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <label class="chk" style="margin:10px 0 0"><input type="checkbox" id="sp"> Mostrar senha</label>
 <label class="chk"><input type="checkbox" id="lk" checked> Manter conectado</label>
 <button class="btn" id="lb" style="width:100%">Entrar</button><button class="btn g" id="ldemo" style="width:100%;margin-top:10px">👀 Ver demonstração (sem cadastro)</button><p style="margin-top:10px;text-align:center"><a href="#" id="lf" style="color:var(--pri);font-size:.85rem">Esqueci minha senha</a></p><p id="lm" class="dn" style="margin-top:12px;font-size:.85rem"></p>
-</div></section>
+</div><footer class="sitefoot"><p>© 2026 Kofre — carteira, gastos e agenda em um só lugar.</p><nav><a href="/termos.html">Termos de Uso</a><a href="/privacidade.html">Privacidade</a><a href="/guia.html">Guia</a><a href="mailto:imprima.on@gmail.com">imprima.on@gmail.com</a></nav><p>O Kofre é uma ferramenta de organização financeira e não é recomendação de investimento. Rentabilidade passada não garante resultado futuro.</p></footer></section>
 
 <div id="app">
 <header><div class="logo">💼<span class="lt"> Kofre</span></div>
@@ -1115,7 +1127,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <p class="rdn">Conteúdo educacional automático, com base em indicadores públicos (Fundamentus, AwesomeAPI, CoinGecko e Banco Central), que podem ter atraso ou erro. <b>Não é recomendação de compra ou venda.</b> Rentabilidade passada não garante resultado futuro. Confirme os dados e, se precisar, converse com um profissional certificado.</p></div><div class="card"><h3>🏆 Ranking dos meus investimentos</h3><div id="rk"></div><h3 style="margin-top:18px">⚖️ Maior peso na carteira</h3><div id="pw"></div></div>
 <div class="card" id="mc"><div class="row" style="align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px"><h3 style="margin:0;flex:1;min-width:150px">📈 Mercado em gráficos</h3><button class="btn g mb" id="mfi" title="Fundos Imobiliários da B3">🏢 Fundos Imobiliários</button><div style="flex:none;display:flex;gap:6px"><button class="btn g mb" id="mmin" title="Minimizar" style="display:none">▾</button><button class="btn g mb" id="mcd" title="Gráfico de candles">🕯</button><button class="btn g mb" id="mpin" title="Fixar na tela">📌</button><button class="btn g mb" id="mfs" title="Tela cheia">⛶</button></div></div><select id="mcs" style="display:none;margin:0 0 10px"></select>
 <div id="mfp" style="display:none;margin:0 0 10px"><div style="display:flex;gap:6px"><button class="btn g mb" id="mfa" title="FII anterior">◀</button><input id="mfq" list="fiis" placeholder="Buscar FII (ex.: MXRF11, HGLG11)" autocomplete="off" style="margin:0"><button class="btn g mb" id="mfb" title="Próximo FII">▶</button></div>
-<datalist id="fiis"></datalist><div id="mfi2" class="fi" style="font-size:.85rem;color:var(--mut);margin-top:8px"></div></div><div id="mo" class="tvb"></div></div></aside></div></div>
+<datalist id="fiis"></datalist><div id="mfi2" class="fi" style="font-size:.85rem;color:var(--mut);margin-top:8px"></div></div><div id="mo" class="tvb"></div></div></aside></div><footer class="sitefoot"><p>© 2026 Kofre — carteira, gastos e agenda em um só lugar.</p><nav><a href="/termos.html">Termos de Uso</a><a href="/privacidade.html">Privacidade</a><a href="/guia.html">Guia</a><a href="mailto:imprima.on@gmail.com">imprima.on@gmail.com</a></nav><p>O Kofre é uma ferramenta de organização financeira e não é recomendação de investimento. Rentabilidade passada não garante resultado futuro.</p></footer></div>
 
 <dialog id="dg"><h3 id="dgt">Novo ativo</h3>
 <label>Categoria</label><select id="fc"></select>
