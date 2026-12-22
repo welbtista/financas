@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><title>Migrar Kofre</title>
+<body style="font-family:system-ui;background:#0a0e1a;color:#e2e8f0;padding:40px">
+<h1>Migração Kofre</h1><p id="s">Lendo dados antigos…</p>
+<script>
+const ks=Object.keys(localStorage).filter(k=>k==='users'||k.startsWith('inv_'));
+if(!ks.length){document.getElementById('s').textContent='SEM_DADOS_ANTIGOS neste navegador.'}
+else{const d={};ks.forEach(k=>d[k]=localStorage.getItem(k));
+document.getElementById('s').innerHTML='Dados encontrados: '+ks.join(', ')+'<br><br><button id="b" style="font-size:18px;padding:12px 20px">Enviar para a conta nova</button>';
+document.getElementById('b').onclick=()=>{const w=window.open('https://usekofre.com.br/migrar.html','_blank');
+const iv=setInterval(()=>{try{w.postMessage({kofreMigracao:d},'https://usekofre.com.br')}catch(e){}},500);
+setTimeout(()=>clearInterval(iv),15000);document.getElementById('s').textContent='Enviado. Confira a aba nova.'};}
+</script></body></html>
