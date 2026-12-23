@@ -1,14 +1,14 @@
 {
- "name": "Meus Investimentos",
- "short_name": "Investimentos",
- "description": "Controle seus gastos, metas e investimentos.",
+ "name": "Kofre",
+ "short_name": "Kofre",
+ "description": "Carteira, gastos e agenda em um só lugar. Seu dinheiro, visível.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
  "lang": "pt-BR",
- "background_color": "#060f24",
- "theme_color": "#1d4ed8",
+ "background_color": "#ffffff",
+ "theme_color": "#6366f1",
  "icons": [
   {
    "src": "icon-192.png",
