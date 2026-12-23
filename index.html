@@ -1070,6 +1070,27 @@ dialog{overscroll-behavior:contain}
 #wrap,#wrap main,#ar{min-width:0}
 img,canvas,svg,table{max-width:100%}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Mobile boas praticas 23/12 */
+.cal{grid-template-columns:repeat(7,minmax(0,1fr))}
+.cal>div{min-width:0;overflow:hidden}
+.ev{max-width:100%}
+@media (max-width:800px){
+ html,body{overflow-x:hidden}
+ #wrap{max-width:100vw;box-sizing:border-box}
+ .card{border-radius:16px}
+ .cal{gap:4px}
+ .cal>div{min-height:58px;padding:5px 4px;border-radius:10px;font-size:.78rem}
+ .cal .h{font-size:.72rem;padding:2px 0}
+ .ev{font-size:.58rem;padding:2px 4px;border-radius:5px;line-height:1.25}
+ .lg{display:inline-block;margin:0 10px 6px 0}
+ header .sbtools{max-width:100%}
+ #bnav{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));border-radius:20px}
+}
+@media (max-width:480px){
+ .cal>div{min-height:52px}
+ .ev{white-space:nowrap}
+}
 </style></head><body>
 
 <section id="login"><div class="card">
